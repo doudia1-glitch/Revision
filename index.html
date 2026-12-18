@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SVT 4ᵉ — Guide de révision complet (13 leçons)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-soft: #eaf1ed;
+      --text: #16241d;
+      --muted: #4f6359;
+      --border: #d5e2db;
+      --primary: #0f766e;
+      --primary-hover: #0d5e58;
+      --primary-soft: #e0f2ef;
+      --earth: #b45309;
+      --earth-soft: #fef3c7;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --success: #0f8a5f;
+      --success-soft: #e6f7ef;
+      --danger: #c83349;
+      --danger-soft: #fdecef;
+      --radius: 1rem;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1714;
+      --surface: #17231e;
+      --surface-soft: #203029;
+      --text: #ecf3ef;
+      --muted: #9eb3a8;
+      --border: #2c4037;
+      --primary: #2dd4bf;
+      --primary-hover: #14b8a6;
+      --primary-soft: #133632;
+      --earth: #fbbf24;
+      --earth-soft: #3a2b12;
+      --accent: #fbbf24;
+      --accent-soft: #3a2b12;
+      --success: #34d399;
+      --success-soft: #12362a;
+      --danger: #fb7185;
+      --danger-soft: #3b1c24;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: 5.5rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .card-soft {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    [data-theme="dark"] .btn-primary { color: #0b1f1c; }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      background-color: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      font-weight: 500;
+    }
+    .btn-ghost:hover { border-color: var(--primary); }
+
+    .pill-tab {
+      white-space: nowrap;
+      border-radius: 0.75rem;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .pill-tab.active {
+      background-color: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .pill-tab.active { color: #0b1f1c; }
+
+    .progress-track {
+      background-color: var(--surface-soft);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      background-color: var(--primary);
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.3s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .bottom-nav {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .bottom-nav-btn {
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .bottom-nav-btn.active {
+      color: var(--primary);
+    }
+
+    .flashcard-inner {
+      min-height: 170px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .flashcard-inner:active { transform: scale(0.985); }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeInUp 0.22s ease forwards; }
+
+    .svt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+    .svt-table th, .svt-table td {
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.55rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .svt-table th {
+      background-color: var(--primary-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .lesson-locked {
+      opacity: 0.72;
+      border-style: dashed;
+    }
+    .lesson-locked:hover {
+      border-color: var(--border) !important;
+    }
+
+    .switch-track {
+      width: 44px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: var(--border);
+      position: relative;
+      transition: background-color 0.18s ease;
+      flex-shrink: 0;
+    }
+    .switch-track.on {
+      background-color: var(--success);
+    }
+    .switch-track.locked {
+      background-color: var(--danger);
+    }
+    .switch-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.18s ease;
+    }
+    .switch-track.on .switch-knob {
+      transform: translateX(20px);
+    }
+    .admin-dot {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: var(--accent);
+      border: 1.5px solid var(--surface);
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <!-- Sticky Mobile-First Top Bar -->
+  <header class="sticky top-0 z-40 border-b" style="background-color: var(--surface); border-color: var(--border);">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <button id="homeLogoBtn" class="flex items-center gap-2 text-left min-w-0">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background-color: var(--primary); color: #fff;">
+          <i data-lucide="leaf" class="w-4 h-4"></i>
+        </div>
+        <div class="leading-tight min-w-0">
+          <div class="font-extrabold text-sm sm:text-base truncate">SVT 4ᵉ · Révision</div>
+          <div id="topSubTitle" class="text-[11px] truncate" style="color: var(--muted);">13 leçons · Programme complet</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1" style="background-color: var(--accent-soft); color: var(--text);">
+          <span>⭐</span><span id="xpBadge">0 XP</span>
+        </div>
+        <button id="adminToggleBtn" class="relative w-8 h-8 rounded-lg flex items-center justify-center btn-ghost" title="Espace enseignant (Administrateur)" aria-label="Espace administrateur">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+          <span id="adminActiveDot" class="admin-dot hidden"></span>
+        </button>
+        <button id="themeToggleBtn" class="w-8 h-8 rounded-lg flex items-center justify-center btn-ghost" title="Mode clair / sombre" aria-label="Changer le thème">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Scroll Container -->
+  <main id="appMain" class="max-w-3xl mx-auto px-3 sm:px-5 py-4 space-y-5"></main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40" aria-label="Navigation principale">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 h-16">
+      <button data-nav="home" class="bottom-nav-btn active flex flex-col items-center justify-center gap-0.5">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+        <span>Leçons</span>
+      </button>
+      <button data-nav="lesson" class="bottom-nav-btn flex flex-col items-center justify-center gap-0.5">
+        <i data-lucide="layers" class="w-5 h-5"></i>
+        <span>Réviser</span>
+      </button>
+      <button data-nav="global-quiz" class="bottom-nav-btn flex flex-col items-center justify-center gap-0.5">
+        <i data-lucide="zap" class="w-5 h-5"></i>
+        <span>Défi mixte</span>
+      </button>
+      <button data-nav="progress" class="bottom-nav-btn flex flex-col items-center justify-center gap-0.5">
+        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+        <span>Progrès</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 w-[92%] max-w-sm"></div>
+
+  <!-- In-page Modal -->
+  <div id="modalBg" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="card w-full max-w-sm p-5 space-y-3 animate-in">
+      <h3 id="modalTitle" class="font-bold text-base">Confirmation</h3>
+      <p id="modalText" class="text-sm" style="color: var(--muted);"></p>
+      <div id="modalBtns" class="flex justify-end gap-2 pt-1"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONTENU COMPLET DES 13 LEÇONS (SVT 4e — Programme officiel & Fascicule)
+    // =========================================================================
+    const LESSONS = [
+      // ---------------------- LEÇON 1 ----------------------
+      {
+        id: 1,
+        part: "Sciences de la Vie",
+        theme: "Thème I : Environnement",
+        title: "Les ressources naturelles et leur gestion durable",
+        shortTitle: "Ressources naturelles",
+        icon: "trees",
+        duration: "4 h",
+        revision: [
+          {
+            heading: "Définitions essentielles",
+            points: [
+              "<strong>Environnement</strong> : ensemble des éléments physiques, chimiques, biologiques et artificiels qui entourent l'homme.",
+              "<strong>Ressource naturelle</strong> : substance, organisme ou milieu présent dans la nature et utilisé pour satisfaire les besoins (énergétiques, alimentaires…) des êtres vivants.",
+              "<strong>Exploitation rationnelle</strong> : utilisation équilibrée d'une ressource afin d'éviter son épuisement et de la préserver pour les générations futures."
+            ]
+          },
+          {
+            heading: "Principaux types de ressources",
+            points: [
+              "<strong>L'eau</strong> : de surface (mers, rivières) ou souterraine (nappes phréatiques) ; boisson, milieu de vie, hygiène, énergie hydraulique (barrages).",
+              "<strong>Énergie</strong> : pétrole (roche mère → roche réservoir : carburants, butane, plastiques, goudron), gaz naturel, tourbe, vent (éolienne), soleil (solaire), uranium (atomique).",
+              "<strong>Ressources minières</strong> : phosphate (Matam, Thiès), fer (Falémé), or (Sabodola), sel gemme, calcaires (Bargny), marbre (Pout, Bandia).",
+              "<strong>Forêt</strong> : bois (chauffe, œuvre, service), feuilles, racines, écorces, fleurs.",
+              "<strong>Sol</strong> : support pour l'agriculture et la construction ; réservoir d'eau, végétaux, pétrole et minerais."
+            ]
+          },
+          {
+            heading: "Classification & Gestion durable",
+            points: [
+              "<strong>Ressources renouvelables</strong> : se renouvellent sur une courte période à l'échelle humaine (ex. ressources halieutiques, forêts, soleil, vent). Attention : elles peuvent s'épuiser si elles sont surexploitées !",
+              "<strong>Ressources non renouvelables</strong> : mettent des millions d'années à se reconstituer (ex. pétrole, gaz naturel, gisements minéraux).",
+              "<strong>Pour gérer durablement</strong> : exploitation rationnelle, protection des ressources non renouvelables, amélioration des techniques d'exploitation, utilisation accrue des énergies renouvelables."
+            ]
+          }
+        ],
+        qcm: [
+          { q: "Quelle est la caractéristique d'une ressource non renouvelable ?", opts: ["Elle se renouvelle chaque année", "Sa reconstitution prend des millions d'années", "Elle vient uniquement des forêts", "Elle est inépuisable"], ans: 1, exp: "Les ressources non renouvelables (pétrole, gaz, minerais) se reconstituent sur des millions d'années." },
+          { q: "Où trouve-t-on le phosphate au Sénégal d'après le cours ?", opts: ["Sabodola", "Falémé", "Matam et Thiès", "Bargny"], ans: 2, exp: "Le cours cite le phosphate à Matam et Thiès, le fer à la Falémé, l'or à Sabodola et le calcaire à Bargny." },
+          { q: "Quel type d'énergie est fourni par le vent ?", opts: ["Énergie hydraulique", "Énergie solaire", "Énergie éolienne", "Énergie atomique"], ans: 2, exp: "Le vent fournit l'énergie éolienne ; l'eau des barrages fournit l'énergie hydraulique ; l'uranium l'énergie atomique." },
+          { q: "Dans quelle roche le pétrole se concentre-t-il après s'être formé dans la roche mère ?", opts: ["Roche volcanique", "Roche réservoir", "Roche métamorphique", "Roche calcaire pure"], ans: 1, exp: "Le pétrole se forme dans une roche mère et se concentre au sein d'une roche réservoir." }
+        ],
+        intrus: [
+          { items: ["Pétrole", "Gaz naturel", "Soleil", "Phosphate"], odd: 2, exp: "Le soleil est une ressource renouvelable ; les autres sont non renouvelables." },
+          { items: ["Vent", "Énergie solaire", "Ressources halieutiques", "Uranium"], odd: 3, exp: "L'uranium est une ressource minière/énergétique non renouvelable ; les autres sont renouvelables." },
+          { items: ["Bois de chauffe", "Écorce", "Marbre", "Feuilles"], odd: 2, exp: "Le marbre (Pout, Bandia) est une ressource minière ; les autres sont des produits forestiers." }
+        ],
+        determiner: [
+          { clue: "Matière combustible noirâtre formée par l'accumulation de végétaux morts dans un milieu vaseux pauvre en oxygène.", answer: "La tourbe", opts: ["La tourbe", "Le pétrole", "Le gaz naturel", "Le phosphate"] },
+          { clue: "Énergie obtenue grâce à l'eau retenue par des barrages.", answer: "Énergie hydraulique", opts: ["Énergie éolienne", "Énergie hydraulique", "Énergie solaire", "Énergie atomique"] },
+          { clue: "Localité célèbre pour ses gisements d'or citée dans le cours.", answer: "Sabodola", opts: ["Sabodola", "Bargny", "Pout", "Thiès"] }
+        ],
+        flashcards: [
+          { f: "Ressource naturelle", b: "Substance, organisme ou milieu naturel utilisé pour satisfaire les besoins des êtres vivants." },
+          { f: "Ressource renouvelable", b: "Se renouvelle sur une courte période humaine (soleil, vent, forêts, poissons), mais peut s'épuiser si surexploitée." },
+          { f: "Fer / Or / Calcaire (Sénégal)", b: "Fer : Falémé · Or : Sabodola · Calcaire : Bargny · Marbre : Pout, Bandia · Phosphate : Matam, Thiès." }
+        ]
+      },
+
+      // ---------------------- LEÇON 2 ----------------------
+      {
+        id: 2,
+        part: "Sciences de la Vie",
+        theme: "Thème II : Fonction de nutrition",
+        title: "La digestion et l'absorption intestinale",
+        shortTitle: "Digestion & absorption",
+        icon: "utensils",
+        duration: "10 h",
+        revision: [
+          {
+            heading: "1. Appareil digestif humain",
+            points: [
+              "<strong>Tube digestif</strong> (trajet des aliments) : bouche (dents, langue) → pharynx → œsophage → estomac (poche en « J », sphincters cardia et pylore) → intestin grêle (duodénum, jéjunum, iléon) → gros intestin / côlon (en « U » renversé) → rectum → anus.",
+              "<strong>Glandes digestives</strong> (produisent les sucs digestifs) : 3 paires de glandes salivaires (parotides, submandibulaires, sublinguales), glandes gastriques, pancréas, foie (produit la bile, stockée dans la vésicule biliaire), glandes intestinales.",
+              "<strong>4 étapes de la digestion</strong> : buccale, stomacale, intestinale et colique."
+            ]
+          },
+          {
+            heading: "2. Mastication & notion d'enzyme (37 °C)",
+            points: [
+              "La <strong>mastication</strong> broie les aliments et augmente la surface de contact avec les sucs digestifs : la viande hachée est digérée beaucoup plus vite que le morceau entier.",
+              "Une <strong>enzyme</strong> est une substance protéique contenue dans un suc digestif qui accélère (catalyse) la transformation d'un aliment précis.",
+              "<strong>Amylase salivaire</strong> : transforme l'amidon cuit en <strong>maltose</strong> à <strong>37 °C</strong> et <strong>pH neutre (≈ 7)</strong>.",
+              "<strong>Conditions d'action</strong> : inactive à <strong>0 °C</strong> (bloquée par le froid, réversible), maximale à <strong>37 °C</strong>, détruite définitivement à <strong>100 °C</strong> (irréversible).",
+              "<strong>Spécificité</strong> : chaque enzyme n'agit que sur un seul type de substrat et dans un pH précis (amylase → amidon à pH 7 ; pepsine → protéines à pH acide ≈ 2)."
+            ]
+          },
+          {
+            heading: "Expérience des 6 tubes (digestion de l'amidon)",
+            table: {
+              headers: ["Tube", "Contenu & milieu", "Eau iodée", "Fehling à chaud", "Conclusion"],
+              rows: [
+                ["1", "Amidon + Eau (37 °C, pH 7)", "Bleu (+)", "Bleu (−)", "Témoin : pas de digestion"],
+                ["2", "Amidon + Salive (37 °C, pH 7)", "Jaune-brun (−)", "Rouge brique (+)", "Amidon → maltose"],
+                ["3", "Amidon + Salive bouillie (100→37 °C)", "Bleu (+)", "Bleu (−)", "Enzyme détruite à 100 °C"],
+                ["4", "Amidon + Salive à 0 °C", "Bleu (+)", "Bleu (−)", "Enzyme bloquée par le froid"],
+                ["5", "Amidon + Salive + NaOH (pH 11)", "Bleu (+)", "Bleu (−)", "Inactive en milieu basique"],
+                ["6", "Amidon + Salive + HCl (pH 2)", "Bleu (+)", "Bleu (−)", "Inactive en milieu acide"]
+              ]
+            }
+          },
+          {
+            heading: "3. Tableau-bilan de la digestion (simplification moléculaire)",
+            table: {
+              headers: ["Lieu (pH)", "Suc / Glande", "Enzyme", "Substrat", "Produit"],
+              rows: [
+                ["Bouche (7)", "Salive", "Amylase salivaire", "Amidon", "Maltose"],
+                ["Estomac (2)", "Suc gastrique", "Pepsine", "Protéines", "Polypeptides"],
+                ["Intestin (7–8)", "Bile (foie)", "Aucune enzyme !", "Lipides", "Émulsion (gouttelettes)"],
+                ["Intestin (7–8)", "Suc pancréatique", "Amylase, Trypsine, Lipase", "Amidon, protéines, lipides", "Maltose, peptides, ac. gras + glycérol"],
+                ["Intestin (7–8)", "Suc intestinal", "Maltase, Sucrase, Peptidases, Lipase", "Maltose, saccharose, peptides, lipides", "Glucose, fructose, ac. aminés, ac. gras + glycérol"]
+              ]
+            }
+          },
+          {
+            heading: "4. Absorption intestinale & Hygiène",
+            points: [
+              "<strong>Non digérés</strong> : eau, sels minéraux, vitamines (déjà solubles) et <strong>cellulose</strong> (fibres végétales indigestes qui facilitent le transit dans le côlon).",
+              "<strong>Absorption intestinale</strong> : passage des nutriments de l'intestin grêle vers le sang (eau, sels minéraux, glucose, acides aminés → foie) et la lymphe (acides gras, glycérol).",
+              "<strong>Surface d'échange</strong> : grâce aux replis, villosités et microvillosités vascularisées, l'intestin grêle (6–7 m) passe de <strong>0,5 m²</strong> (tube lisse) à <strong>200 m²</strong> (× 400 !).",
+              "<strong>Troubles & hygiène</strong> : indigestion (manger trop/mal mâché), constipation (manque de fibres/eau), diarrhée (eau/aliments souillés), ulcère (stress, épices, alcool, repas irréguliers), carie (sucre sans brossage)."
+            ]
+          }
+        ],
+        qcm: [
+          { q: "Quel est le rôle exact de la bile sécrétée par le foie ?", opts: ["Digérer l'amidon en maltose", "Émulsionner les lipides sans enzyme", "Digérer les protéines en acides aminés", "Absorber le glucose"], ans: 1, exp: "La bile n'est pas un suc digestif : elle ne contient aucune enzyme. Elle émulsionne les lipides pour faciliter l'action des lipases." },
+          { q: "Que donne le test à la liqueur de Fehling à chaud en présence d'un sucre réducteur (maltose) ?", opts: ["Une coloration bleu-violacé", "Un précipité rouge brique", "Une coloration jaune-brun", "Rien du tout"], ans: 1, exp: "L'eau iodée bleuit en présence d'amidon ; la liqueur de Fehling à chaud donne un précipité rouge brique en présence de maltose/glucose." },
+          { q: "À 100 °C, que devient l'amylase salivaire ?", opts: ["Son action double", "Elle est bloquée temporairement", "Elle est détruite définitivement", "Elle digère les protéines"], ans: 2, exp: "À 0 °C elle est inactivée de façon réversible ; à 100 °C elle est détruite définitivement." },
+          { q: "Quelle est la surface réelle d'absorption de l'intestin grêle grâce aux villosités ?", opts: ["0,5 m²", "10 m²", "200 m² (soit × 400)", "2 m²"], ans: 2, exp: "Comme un tube lisse : 0,5 m². Avec replis, villosités et microvillosités : ≈ 200 m² (400 fois plus)." },
+          { q: "Dans quel milieu agit la pepsine de l'estomac ?", opts: ["Milieu neutre (pH 7)", "Milieu basique (pH 11)", "Milieu acide (pH ≈ 2)", "Sans aucune eau"], ans: 2, exp: "La pepsine est active dans le suc gastrique très acide (HCl, pH ≈ 2)." }
+        ],
+        intrus: [
+          { items: ["Amylase salivaire", "Pepsine", "Bile", "Maltase"], odd: 2, exp: "La bile ne contient aucune enzyme (ce n'est pas un suc digestif)." },
+          { items: ["Bouche", "Œsophage", "Pancréas", "Estomac"], odd: 2, exp: "Le pancréas est une glande digestive (les aliments n'y passent pas) ; les autres font partie du tube digestif." },
+          { items: ["Glucose", "Acides aminés", "Acides gras", "Amidon"], odd: 3, exp: "L'amidon est une grosse molécule (macromolécule) à digérer ; les autres sont des nutriments." }
+        ],
+        determiner: [
+          { clue: "Bouillie acide formée dans l'estomac par le brassage du bol alimentaire et du suc gastrique.", answer: "Le chyme", opts: ["Le chyme", "Le chyle", "Le bol alimentaire", "La bile"] },
+          { clue: "Passage des nutriments de la lumière de l'intestin grêle vers le sang et la lymphe.", answer: "Absorption intestinale", opts: ["Déglutition", "Fermentation", "Absorption intestinale", "Émulsion"] },
+          { clue: "Fibre végétale indigestible qui facilite le transit intestinal dans le côlon.", answer: "La cellulose", opts: ["La pepsine", "La cellulose", "Le maltose", "La trypsine"] }
+        ],
+        flashcards: [
+          { f: "Chyme vs Chyle", b: "Chyme = bouillie acide dans l'estomac. Chyle = bouillie légère dans l'intestin grêle (duodénum)." },
+          { f: "0 °C / 37 °C / 100 °C", b: "0 °C : enzyme bloquée (réversible) · 37 °C : action maximale · 100 °C : enzyme détruite (irréversible)." },
+          { f: "Voies d'absorption", b: "Sang (via le foie) : eau, sels minéraux, glucose, acides aminés. Lymphe : acides gras, glycérol, une partie de l'eau." }
+        ]
+      },
+
+      // ---------------------- LEÇON 3 ----------------------
+      {
+        id: 3,
+        part: "Sciences de la Vie",
+        theme: "Thème II : Fonction de nutrition",
+        title: "Le sang : composition et maladies",
+        shortTitle: "Le sang & maladies",
+        icon: "droplet",
+        duration: "4 h",
+        revision: [
+          {
+            heading: "1. Les composantes du sang (frottis & sédimentation)",
+            points: [
+              "<strong>Globules rouges (hématies)</strong> : sans noyau, forme biconcave, <strong>4,5 à 5 millions/mm³</strong>. Transportent les gaz respiratoires grâce à l'<strong>hémoglobine</strong>.",
+              "<strong>Globules blancs (leucocytes)</strong> : <strong>5 000 à 9 000/mm³</strong>. Défense de l'organisme. 3 types : polynucléaires (noyau polylobé, cytoplasme granuleux), monocytes (grands, noyau bilobé), lymphocytes (petits, gros noyau).",
+              "<strong>Plaquettes sanguines</strong> : fragments cellulaires, <strong>200 000 à 400 000/mm³</strong>. Stoppent les hémorragies.",
+              "<strong>Plasma</strong> : liquide jaune clair (sédimentation avec oxalate d'ammonium qui empêche la coagulation). Transporte nutriments, déchets, O₂, CO₂, fibrinogène, hormones, anticorps."
+            ]
+          },
+          {
+            heading: "2. Sédimentation vs Coagulation",
+            points: [
+              "<strong>Sédimentation</strong> (sang + anticoagulant oxalate d'ammonium) : dépôt des hématies, puis leucocytes, surmontés du <strong>plasma</strong>.",
+              "<strong>Coagulation</strong> (à l'air libre) : le <strong>fibrinogène</strong> se transforme en <strong>fibrine</strong> qui emprisonne les hématies → 3 parties : caillot, couenne et <strong>sérum</strong>."
+            ]
+          },
+          {
+            heading: "3. Les maladies du sang",
+            points: [
+              "<strong>Anémie</strong> : baisse importante des hématies / hémoglobine (fatigues, pâleur, essoufflement, accélération cardiaque). Causes : hémorragie, paludisme (hémolyse), manque de fer / vitamine B12 / acide folique.",
+              "<strong>Drépanocytose (anémie falciforme)</strong> : maladie héréditaire due à une hémoglobine anormale <strong>HbS</strong> (au lieu de HbA). En manque d'O₂, les hématies prennent la forme de <strong>faucille</strong> (drépanocytes) → crises douloureuses. Prévention : éviter les mariages consanguins.",
+              "<strong>Leucémie</strong> : production anormalement élevée de globules blancs (leucocytes). C'est un désordre de l'hématopoïèse (cancer du sang)."
+            ]
+          }
+        ],
+        qcm: [
+          { q: "Quel est le rôle principal des plaquettes sanguines ?", opts: ["Transporter le dioxygène", "Défendre contre les microbes", "Arrêter les hémorragies (coagulation)", "Produire l'hémoglobine"], ans: 2, exp: "Les plaquettes (200 000 à 400 000/mm³) forment une plaque sur le vaisseau lésé pour stopper l'hémorragie." },
+          { q: "Quelle substance ajoute-t-on au sang frais pour empêcher sa coagulation lors de la sédimentation ?", opts: ["Acide chlorhydrique", "Eau iodée", "Oxalate d'ammonium", "Soude"], ans: 2, exp: "L'oxalate d'ammonium rend le sang incoagulable afin d'observer la sédimentation et le plasma." },
+          { q: "Dans la drépanocytose, quelle forme prennent les hématies en cas de manque d'oxygène ?", opts: ["Forme carrée", "Forme de faucille", "Forme d'étoile", "Forme triangulaire"], ans: 1, exp: "L'hémoglobine anormale HbS déforme les globules rouges en faucille : ce sont des drépanocytes." },
+          { q: "Quel élément du sang augmente anormalement en cas de leucémie ?", opts: ["Les hématies", "Les plaquettes", "Les leucocytes (globules blancs)", "Le sérum"], ans: 2, exp: "La leucémie est une production anormalement élevée de globules blancs (cancer du sang)." }
+        ],
+        intrus: [
+          { items: ["Globules rouges", "Leucocytes", "Plaquettes", "Plasma"], odd: 3, exp: "Le plasma est la partie liquide ; les trois autres sont les éléments figurés (cellules/fragments) du sang." },
+          { items: ["Anémie", "Drépanocytose", "Marasme", "Leucémie"], odd: 2, exp: "Le marasme est une maladie de malnutrition ; les autres sont des maladies du sang (exercice officiel du fascicule !)." },
+          { items: ["Polynucléaire", "Monocyte", "Lymphocyte", "Fibrine"], odd: 3, exp: "La fibrine est une protéine de coagulation ; les trois autres sont des types de globules blancs." }
+        ],
+        determiner: [
+          { clue: "Pigment contenu dans les globules rouges permettant le transport des gaz respiratoires.", answer: "L'hémoglobine", opts: ["L'hémoglobine", "La fibrine", "L'amylase", "La bile"] },
+          { clue: "Liquide jaune clair qui surnage après la sédimentation d'un sang rendu incoagulable.", answer: "Le plasma", opts: ["Le sérum", "Le plasma", "Le chyle", "La couenne"] },
+          { clue: "Maladie héréditaire due à l'hémoglobine anormale HbS provoquant des hématies en faucille.", answer: "La drépanocytose", opts: ["L'anémie simple", "La drépanocytose", "La leucémie", "L'hypertension"] }
+        ],
+        flashcards: [
+          { f: "Valeurs normales du sang (/mm³)", b: "Hématies : 4,5–5 M · Leucocytes : 5 000–9 000 · Plaquettes : 200 000–400 000." },
+          { f: "Plasma vs Sérum", b: "Plasma = liquide du sang non coagulé (contient fibrinogène). Sérum = liquide restant après coagulation." },
+          { f: "Prévention de la drépanocytose", b: "Dépistage / électrophorèse et éviter les mariages consanguins (maladie génétique héréditaire)." }
+        ]
+      },
+
+      // ---------------------- LEÇON 4 ----------------------
+      {
+        id: 4,
+        part: "Sciences de la Vie",
+        theme: "Thème II : Fonction de nutrition",
+        title: "La circulation et le rôle du sang",
+        shortTitle: "Circulation & cœur",
+        icon: "heart-pulse",
+        duration: "4 h",
+        revision: [
+          {
+            heading: "1. Le cœur et les vaisseaux sanguins",
+            points: [
+              "<strong>Le cœur</strong> : organe creux musculeux (~400 g) situé dans le médiastin. 4 cavités : <strong>2 oreillettes</strong> (parois minces) et <strong>2 ventricules</strong> (parois épaisses ; le gauche est le plus musclé).",
+              "<strong>Valvules</strong> (auriculo-ventriculaires et sigmoïdes) : imposent une circulation du sang à <strong>sens unique</strong>.",
+              "<strong>Artères</strong> (aorte, pulmonaires) : paroi épaisse et élastique ; conduisent le sang des <strong>ventricules vers les organes</strong>.",
+              "<strong>Veines</strong> (caves, pulmonaires) : conduisent le sang des <strong>organes vers les oreillettes</strong>.",
+              "<strong>Capillaires</strong> : très fins, paroi mince, vitesse lente → permettent les <strong>échanges</strong> entre sang et organes/poumons."
+            ]
+          },
+          {
+            heading: "2. Cycle cardiaque & double circulation",
+            points: [
+              "<strong>3 phases cardiaques</strong> : 1) Systole auriculaire (oreillettes → ventricules) · 2) Systole ventriculaire (ventricules → artères) · 3) Diastole générale (repos du cœur, 0,4 s).",
+              "<strong>Petite circulation (pulmonaire, 6 s)</strong> : ventricule droit → artère pulmonaire → poumons (O₂ entre, CO₂ sort) → veines pulmonaires → oreillette gauche.",
+              "<strong>Grande circulation (générale, 15 s)</strong> : ventricule gauche → artère aorte → organes (O₂ livré, CO₂ pris) → veines caves → oreillette droite."
+            ]
+          },
+          {
+            heading: "3. Rôle du sang",
+            points: [
+              "<strong>Transport des gaz</strong> : sang <strong>rouge clair</strong> (riche en O₂, sortant des poumons) vs sang <strong>rouge sombre</strong> (riche en CO₂, sortant des organes).",
+              "<strong>Transport des nutriments</strong> : glucose, acides aminés, acides gras, glycérol, eau, sels minéraux, vitamines vers tous les organes."
+            ]
+          }
+        ],
+        qcm: [
+          { q: "Quels vaisseaux ramènent le sang des organes vers les oreillettes du cœur ?", opts: ["Les artères", "Les veines", "Les artérioles", "Les bronches"], ans: 1, exp: "Les veines conduisent le sang vers les oreillettes ; les artères partent des ventricules vers les organes." },
+          { q: "Quel est le rôle des valvules cardiaques ?", opts: ["Oxygéner le sang", "Assurer une circulation à sens unique", "Fabriquer des hématies", "Ralentir le cœur"], ans: 1, exp: "Les valvules auriculo-ventriculaires et sigmoïdes empêchent le reflux du sang." },
+          { q: "Où va le sang qui quitte le ventricule droit par l'artère pulmonaire ?", opts: ["Vers le foie", "Vers les poumons", "Vers le cerveau", "Vers l'intestin grêle"], ans: 1, exp: "C'est la petite circulation (pulmonaire, 6 s) : ventricule droit → artère pulmonaire → poumons → veines pulmonaires → oreillette gauche." },
+          { q: "Quelle est la couleur du sang riche en dioxygène (O₂) ?", opts: ["Bleu foncé", "Rouge sombre", "Rouge clair", "Jaune clair"], ans: 2, exp: "Le sang oxygéné est rouge clair ; le sang chargé en CO₂ sortant des organes est rouge sombre." }
+        ],
+        intrus: [
+          { items: ["Oreillette droite", "Ventricule gauche", "Valvule sigmoïde", "Duodénum"], odd: 3, exp: "Le duodénum appartient à l'intestin grêle (appareil digestif), pas au cœur." },
+          { items: ["Artère aorte", "Veine cave", "Capillaire", "Œsophage"], odd: 3, exp: "L'œsophage est un organe du tube digestif ; les trois autres sont des vaisseaux sanguins." }
+        ],
+        determiner: [
+          { clue: "Phase de repos du cœur qui dure 0,4 seconde pendant laquelle les oreillettes se remplissent.", answer: "Diastole générale", opts: ["Systole auriculaire", "Systole ventriculaire", "Diastole générale", "Petite circulation"] },
+          { clue: "Vaisseaux sanguins très fins reliant artères et veines où se font les échanges avec les organes.", answer: "Les capillaires", opts: ["Les capillaires", "Les artères", "Les veines caves", "Les valvules"] },
+          { clue: "Grande artère qui quitte le ventricule gauche pour irriguer tout l'organisme.", answer: "L'artère aorte", opts: ["L'artère aorte", "L'artère pulmonaire", "La veine cave", "La veine pulmonaire"] }
+        ],
+        flashcards: [
+          { f: "Petite vs Grande circulation", b: "Petite (pulmonaire, 6 s) : VD → poumons → OG. Grande (générale, 15 s) : VG → organes → OD." },
+          { f: "Règle d'or artères / veines", b: "Artères : quittent le cœur (ventricules). Veines : reviennent au cœur (oreillettes). Attention : l'artère pulmonaire porte du sang riche en CO₂ !" }
+        ]
+      },
+
+      // ---------------------- LEÇON 5 ----------------------
+      {
+        id: 5,
+        part: "Sciences de la Vie",
+        theme: "Thème II : Fonction de nutrition",
+        title: "Pression artérielle et maladies cardiovasculaires",
+        shortTitle: "Tension & maladies CV",
+        icon: "activity",
+        duration: "4 h",
+        revision: [
+          {
+            heading: "1. La pression (ou tension) artérielle",
+            points: [
+              "<strong>Définition</strong> : force exercée par le sang sur la paroi des artères, mesurée à l'aide d'un <strong>tensiomètre</strong> (brassard gonflable, manomètre, tube, poire) et d'un stéthoscope.",
+              "<strong>2 valeurs</strong> : pression <strong>maximale (systolique)</strong> lors de la contraction du cœur, et pression <strong>minimale (diastolique)</strong> lors du repos du cœur (ex. 12/9 ou 10/7).",
+              "<strong>Variations normales</strong> : la tension est plus basse la nuit pendant le sommeil ; elle monte temporairement avec l'effort physique, le stress, le bruit ou l'énervement."
+            ]
+          },
+          {
+            heading: "2. Maladies cardiovasculaires & Prévention",
+            points: [
+              "<strong>Hypertension artérielle (HTA)</strong> : élévation permanente au repos : systolique <strong>> 14</strong> et/ou diastolique <strong>> 9</strong>. Signes : maux de tête, vertiges, bourdonnements d'oreille. Facteurs : hérédité, excès de poids, sédentarité, alcool, excès de sel, stress, café.",
+              "<strong>Artériosclérose / athérosclérose</strong> : vieillissement et rigidification des artères (dépôt de plaques de cholestérol/graisses). Signes : essoufflement, angine de poitrine.",
+              "<strong>Infarctus du myocarde (crise cardiaque)</strong> : mort subite d'une partie du muscle cardiaque (circulation interrompue, manque d'O₂). Douleur intense et prolongée dans la poitrine.",
+              "<strong>Prévention</strong> : fruits et légumes quotidiens, activité physique régulière, éviter alcool et excès de sel/graisses, contrôler régulièrement sa tension."
+            ]
+          }
+        ],
+        qcm: [
+          { q: "Avec quel appareil mesure-t-on la tension artérielle ?", opts: ["Un sismographe", "Un tensiomètre", "Un microscope", "Un thermomètre"], ans: 1, exp: "Le tensiomètre (brassard + manomètre + poire) mesure les pressions systolique et diastolique." },
+          { q: "À partir de quelles valeurs au repos parle-t-on d'hypertension artérielle (HTA) ?", opts: ["10/7", "12/8", "Supérieure à 14/9", "8/5"], ans: 2, exp: "D'après le cours, l'HTA est une élévation permanente > 14 (140 mmHg) en systolique et/ou > 9 (90 mmHg) en diastolique." },
+          { q: "À quel moment de la journée la tension artérielle est-elle normalement la plus basse ?", opts: ["Pendant un effort physique", "Pendant le sommeil la nuit", "En cas de stress", "Juste après un bruit fort"], ans: 1, exp: "La tension est la plus basse la nuit pendant le sommeil." }
+        ],
+        intrus: [
+          { items: ["Hypertension", "Artériosclérose", "Infarctus du myocarde", "Carie dentaire"], odd: 3, exp: "La carie dentaire est un trouble bucco-dentaire ; les autres sont des maladies cardiovasculaires." },
+          { items: ["Excès de sel", "Sédentarité", "Activité physique régulière", "Stress"], odd: 2, exp: "L'activité physique régulière protège le cœur ; les trois autres sont des facteurs de risque d'HTA." }
+        ],
+        determiner: [
+          { clue: "Mort subite d'une partie du muscle cardiaque lorsque la circulation sanguine est brutalement interrompue.", answer: "Infarctus du myocarde", opts: ["Hypotension", "Infarctus du myocarde", "Artériosclérose", "Anémie"] },
+          { clue: "Vieillissement des artères qui perdent leur élasticité et deviennent rigides.", answer: "Artériosclérose", opts: ["Hypertension", "Artériosclérose", "Drépanocytose", "Leucémie"] }
+        ],
+        flashcards: [
+          { f: "Tension systolique vs diastolique", b: "Systolique (1er chiffre, max) : contraction du cœur. Diastolique (2e chiffre, min) : repos du cœur." },
+          { f: "Seuil d'HTA", b: "Au repos et de façon répétée : > 14 / 9." }
+        ]
+      },
+
+      // ---------------------- LEÇON 6 ----------------------
+      {
+        id: 6,
+        part: "Sciences de la Vie",
+        theme: "Thème III : Reproduction humaine",
+        title: "La puberté et le rôle des organes génitaux",
+        shortTitle: "Puberté & cycle",
+        icon: "sparkles",
+        duration: "4 h",
+        revision: [
+          {
+            heading: "1. La puberté : transformations",
+            points: [
+              "<strong>Définition</strong> : ensemble des transformations morphologiques, physiologiques et psychologiques de l'adolescence menant à la maturation de l'appareil génital.",
+              "<strong>Caractères sexuels secondaires chez la fille</strong> (11–14 ans) : développement des seins, pilosité pubienne (triangulaire) et axillaire, élargissement du bassin, croissance rapide.",
+              "<strong>Chez le garçon</strong> (9–15 ans) : volume des testicules et du pénis, pilosité (barbe, pubis, aisselles), élargissement des épaules, mue de la voix, acné.",
+              "<strong>Signes physiologiques</strong> : apparition des <strong>règles (menstrues)</strong> chez la fille ; production de <strong>sperme</strong> (spermatozoïdes) chez le garçon."
+            ]
+          },
+          {
+            heading: "2. Appareils reproducteurs",
+            points: [
+              "<strong>Masculin</strong> : 2 gonades (<strong>testicules</strong> → spermatozoïdes), voies génitales (épididymes, canaux déférents, urètre), glandes annexes (vésicules séminales, prostate, Cowper → sperme), organe copulateur (pénis).",
+              "<strong>Féminin</strong> : 2 gonades (<strong>ovaires</strong> → ovules), voies génitales (2 trompes/oviductes, utérus, vagin), glandes de Bartholin, organes externes (vulve, lèvres, clitoris)."
+            ]
+          },
+          {
+            heading: "3. Le cycle sexuel de la femme",
+            points: [
+              "Durée moyenne : <strong>28 jours</strong> (du 1er jour des règles à la veille des règles suivantes).",
+              "<strong>Règles</strong> : destruction de la muqueuse utérine accompagnée d'un écoulement de sang.",
+              "<strong>Ovulation (ponte ovulaire)</strong> : a lieu <strong>toujours 14 jours AVANT les prochaines règles</strong>.",
+              "<strong>Température corporelle</strong> : inférieure à 37 °C avant l'ovulation ; légèrement supérieure à 37 °C après l'ovulation jusqu'aux règles suivantes."
+            ]
+          }
+        ],
+        qcm: [
+          { q: "Pour un cycle de 28 jours débutant le 1er mai, quand a lieu l'ovulation ?", opts: ["Le 1er mai", "Le 7 mai", "Le 14–15 mai (14 jours avant les suivantes)", "Le 28 mai"], ans: 2, exp: "L'ovulation se produit toujours 14 jours avant les prochaines règles." },
+          { q: "Quelles sont les gonades chez l'homme et chez la femme ?", opts: ["Utérus et prostate", "Testicules et ovaires", "Vagin et pénis", "Trompes et urètre"], ans: 1, exp: "Les gonades sont les testicules (produisent les spermatozoïdes) et les ovaires (produisent les ovules)." },
+          { q: "Comment évolue la température corporelle après l'ovulation ?", opts: ["Elle descend à 35 °C", "Elle reste identique", "Elle augmente légèrement au-dessus de 37 °C", "Elle double"], ans: 2, exp: "Après l'ovulation (phase post-ovulatoire), la température s'élève légèrement au-dessus de 37 °C." }
+        ],
+        intrus: [
+          { items: ["Développement des seins", "Élargissement du bassin", "Mue de la voix", "Règles"], odd: 2, exp: "La mue de la voix est une transformation pubertaire du garçon ; les autres concernent la fille." },
+          { items: ["Ovaire", "Utérus", "Trompe", "Prostate"], odd: 3, exp: "La prostate est une glande annexe de l'appareil reproducteur masculin." }
+        ],
+        determiner: [
+          { clue: "Destruction périodique de la muqueuse utérine accompagnée d'un écoulement de sang.", answer: "Les règles (menstruation)", opts: ["L'ovulation", "Les règles (menstruation)", "La nidation", "La fécondation"] },
+          { clue: "Glande sexuelle mâle logée dans le scrotum qui produit les spermatozoïdes.", answer: "Le testicule", opts: ["La prostate", "Le testicule", "L'épididyme", "Le canal déférent"] }
+        ],
+        flashcards: [
+          { f: "Date d'ovulation", b: "Règle absolue : 14 jours AVANT le début des prochaines règles." },
+          { f: "Température & cycle", b: "Avant ovulation : < 37 °C. Après ovulation : > 37 °C." }
+        ]
+      },
+
+      // ---------------------- LEÇON 7 ----------------------
+      {
+        id: 7,
+        part: "Sciences de la Vie",
+        theme: "Thème III : Reproduction humaine",
+        title: "De la fécondation à l'accouchement",
+        shortTitle: "Fécondation & naissance",
+        icon: "baby",
+        duration: "6 h",
+        revision: [
+          {
+            heading: "1. La fécondation & le trajet des gamètes",
+            points: [
+              "<strong>Fécondation</strong> : rencontre suivie de la fusion entre un <strong>spermatozoïde</strong> et un <strong>ovule</strong> → formation de la <strong>cellule-œuf</strong>.",
+              "<strong>Lieu</strong> : dans le <strong>tiers supérieur de la trompe</strong>.",
+              "<strong>3 étapes</strong> : rencontre → pénétration d'<strong>un seul</strong> spermatozoïde (membrane de fécondation imperméable) → fusion des noyaux.",
+              "<strong>Trajet des spermatozoïdes</strong> : fond du vagin → col de l'utérus → muqueuse utérine → trompes (aidés par les cils vibratiles)."
+            ]
+          },
+          {
+            heading: "2. La nidation & les signes de grossesse",
+            points: [
+              "La cellule-œuf se divise (<strong>segmentation</strong>) en migrant vers l'utérus et devient un <strong>embryon</strong>.",
+              "<strong>Nidation</strong> : implantation de l'embryon dans la <strong>muqueuse utérine vers le 7ᵉ jour</strong> après la fécondation. Elle marque le début réel de la grossesse.",
+              "<strong>Signes de grossesse</strong> : arrêt des règles (1er indice), test détectant l'hormone <strong>HCG</strong>, nausées matinales, fatigue."
+            ]
+          },
+          {
+            heading: "3. Développement du fœtus & Accouchement",
+            points: [
+              "À partir de la <strong>9ᵉ semaine</strong>, l'embryon devient un <strong>fœtus</strong> (tous les organes sont en place, ~4 cm).",
+              "<strong>5ᵉ mois</strong> : ~30 cm. <strong>6ᵉ mois</strong> : battements cardiaques perceptibles au stéthoscope.",
+              "<strong>Placenta</strong> : zone d'échanges entre mère et fœtus (<strong>les deux sangs ne se mélangent jamais !</strong>).",
+              "<strong>3 étapes de l'accouchement</strong> : 1) Le <strong>Travail</strong> (contractions, dilatation du col, rupture de la poche des eaux) · 2) La <strong>Naissance</strong> (expulsion du bébé) · 3) La <strong>Délivrance</strong> (expulsion du placenta 15–20 min après)."
+            ]
+          }
+        ],
+        qcm: [
+          { q: "Où a lieu la fécondation chez la femme ?", opts: ["À l'entrée du vagin", "Dans le tiers supérieur de la trompe", "Dans l'ovaire", "Dans le col de l'utérus"], ans: 1, exp: "La fécondation a normalement lieu dans le tiers supérieur de la trompe (oviducte)." },
+          { q: "Quel jour après la fécondation a lieu la nidation ?", opts: ["Le 1er jour", "Le 7ᵉ jour", "Le 30ᵉ jour", "Le 9ᵉ mois"], ans: 1, exp: "La nidation (fixation de l'embryon dans la muqueuse utérine) a lieu vers le 7ᵉ jour." },
+          { q: "Quelle est la dernière étape de l'accouchement (expulsion du placenta) ?", opts: ["Le travail", "La segmentation", "La délivrance", "La nidation"], ans: 2, exp: "La délivrance se produit 15 à 20 minutes après la naissance et marque la fin de l'accouchement." }
+        ],
+        intrus: [
+          { items: ["Travail", "Naissance", "Délivrance", "Ovulation"], odd: 3, exp: "L'ovulation fait partie du cycle sexuel, pas des 3 étapes de l'accouchement." },
+          { items: ["Arrêt des règles", "Hormone HCG", "Nausées matinales", "Fièvre élevée"], odd: 3, exp: "La fièvre n'est pas un signe caractéristique de grossesse." }
+        ],
+        determiner: [
+          { clue: "Implantation de l'embryon dans la muqueuse utérine vers le 7ᵉ jour après la fécondation.", answer: "La nidation", opts: ["La nidation", "La délivrance", "La segmentation", "La menstruation"] },
+          { clue: "Organe assurant les échanges entre la mère et le fœtus sans mélange de leurs sangs.", answer: "Le placenta", opts: ["Le placenta", "L'ovaire", "L'amnios", "Le col de l'utérus"] }
+        ],
+        flashcards: [
+          { f: "3 étapes de la fécondation", b: "1) Rencontre dans la trompe · 2) Pénétration d'UN seul spermatozoïde · 3) Fusion des noyaux → cellule-œuf." },
+          { f: "3 étapes de l'accouchement", b: "1) Travail (contractions, poche des eaux) · 2) Naissance · 3) Délivrance (placenta)." }
+        ]
+      },
+
+      // ---------------------- LEÇON 8 ----------------------
+      {
+        id: 8,
+        part: "Sciences de la Vie",
+        theme: "Thème III : Reproduction humaine",
+        title: "Comment éviter la grossesse ?",
+        shortTitle: "Contraception",
+        icon: "shield-check",
+        duration: "2 h",
+        revision: [
+          {
+            heading: "1. Abstinence & définition de la contraception",
+            points: [
+              "<strong>Abstinence</strong> : privation volontaire des rapports sexuels. Avantages : évite toute grossesse indésirable ET protège totalement contre les IST/MST (dont le VIH).",
+              "<strong>Contraception</strong> : ensemble des moyens employés pour provoquer une <strong>infécondité temporaire</strong> afin d'éviter la grossesse."
+            ]
+          },
+          {
+            heading: "2. Les 3 familles de méthodes contraceptives",
+            points: [
+              "<strong>Méthodes naturelles</strong> : coït interrompu (peu fiable), détermination de la période de fécondité (calendrier, température, glaire cervicale). Ne protègent PAS contre les IST.",
+              "<strong>Méthodes mécaniques (barrière)</strong> : <strong>préservatif masculin</strong> (seul moyen protégeant AUSSI contre les IST/MST !), diaphragme / préservatif féminin, <strong>stérilet</strong> (empêche la nidation dans l'utérus).",
+              "<strong>Méthodes chimiques</strong> : <strong>pilule contraceptive</strong> (hormones bloquant l'ovulation), <strong>spermicides</strong> (crèmes tuant les spermatozoïdes)."
+            ]
+          }
+        ],
+        qcm: [
+          { q: "Quel moyen contraceptif protège à la fois de la grossesse ET des IST/MST (VIH) ?", opts: ["La pilule", "Le stérilet", "Le préservatif masculin", "Les spermicides"], ans: 2, exp: "Le préservatif masculin (en dehors de l'abstinence) est le seul contraceptif qui protège aussi contre les IST/MST." },
+          { q: "Comment agit la pilule contraceptive ?", opts: ["Elle tue les spermatozoïdes", "Elle bloque l'ovulation", "Elle bouche les trompes", "Elle empêche le sang de circuler"], ans: 1, exp: "La pilule contient des hormones de synthèse qui bloquent l'ovulation." },
+          { q: "Comment agit le stérilet ?", opts: ["Il bloque l'ovulation", "Il rend la muqueuse utérine impropre à la nidation", "Il protège du VIH", "Il tue les ovules"], ans: 1, exp: "Le stérilet (avec fil de cuivre) empêche la nidation de l'embryon dans l'utérus." }
+        ],
+        intrus: [
+          { items: ["Préservatif masculin", "Diaphragme", "Stérilet", "Pilule"], odd: 3, exp: "La pilule est une méthode chimique (hormonale) ; les trois autres sont des méthodes mécaniques." },
+          { items: ["Pilule", "Spermicides", "Coït interrompu"], odd: 2, exp: "Le coït interrompu est une méthode naturelle ; les deux autres sont des méthodes chimiques." }
+        ],
+        determiner: [
+          { clue: "Crème chimique destinée à tuer les spermatozoïdes.", answer: "Les spermicides", opts: ["La pilule", "Les spermicides", "Le stérilet", "Le diaphragme"] },
+          { clue: "Moyen de prévention volontaire consistant à s'abstenir de rapports sexuels.", answer: "L'abstinence", opts: ["La contraception orale", "L'abstinence", "Le stérilet", "La nidation"] }
+        ],
+        flashcards: [
+          { f: "Mode d'action : Pilule / Stérilet / Préservatif / Spermicide", b: "Pilule → bloque l'ovulation · Stérilet → empêche la nidation · Préservatif → barrière (+ protège IST) · Spermicide → tue spermatozoïdes." }
+        ]
+      },
+
+      // ---------------------- LEÇON 9 ----------------------
+      {
+        id: 9,
+        part: "Sciences de la Vie",
+        theme: "Thème IV : Génétique",
+        title: "La transmission des caractères héréditaires",
+        shortTitle: "Génétique & hérédité",
+        icon: "dna",
+        duration: "6 h",
+        revision: [
+          {
+            heading: "1. Caractères héréditaires vs non héréditaires",
+            points: [
+              "<strong>Hérédité</strong> : transmission de caractères d'une génération à l'autre (de parents à enfants).",
+              "<strong>Caractères héréditaires</strong> : couleur des yeux/cheveux/peau, forme du nez, groupe sanguin (A, B, AB, O), maladies génétiques (hémophilie, drépanocytose).",
+              "<strong>Caractères non héréditaires</strong> (liés au mode de vie/environnement) : cicatrices, musculature développée, bronzage, empreintes digitales.",
+              "<strong>Arbre généalogique</strong> : schéma qui suit la transmission d'un caractère héréditaire sur plusieurs générations."
+            ]
+          },
+          {
+            heading: "2. Noyau, chromosomes et gènes",
+            points: [
+              "<strong>Expérience de transfert de noyau</strong> (souris grise G / souris blanche B) : le souriceau ressemble au donneur du <strong>noyau</strong> (et non du cytoplasme) → le noyau porte l'information génétique.",
+              "<strong>Chromosomes</strong> : éléments en bâtonnet contenus dans le noyau (chromatides reliées par un centromère).",
+              "<strong>Caryotype humain</strong> : <strong>23 paires</strong> de chromosomes (46 au total), dont 22 paires semblables et la <strong>23ᵉ paire = chromosomes sexuels</strong> : <strong>XX</strong> chez la femme, <strong>XY</strong> chez l'homme.",
+              "<strong>Gène</strong> : portion d'un chromosome qui commande l'expression d'un caractère héréditaire précis. L'ensemble des gènes = le <strong>génome</strong>."
+            ]
+          }
+        ],
+        qcm: [
+          { q: "Combien de paires de chromosomes possède le caryotype humain normal ?", opts: ["12 paires", "23 paires (46 chromosomes)", "46 paires", "22 chromosomes"], ans: 1, exp: "Le caryotype humain comprend 23 paires de chromosomes (22 paires d'autosomes + 1 paire sexuelle)." },
+          { q: "Quels sont les chromosomes sexuels d'un homme ?", opts: ["XX", "XY", "YY", "XO"], ans: 1, exp: "La 23ᵉ paire est XX chez la femme et XY chez l'homme." },
+          { q: "Que démontre l'expérience de transfert de noyau chez la souris ?", opts: ["L'information est dans le cytoplasme", "L'information héréditaire est dans le noyau", "Les souris n'ont pas de gènes", "Seule la mère transmet les caractères"], ans: 1, exp: "La cellule-œuf mixte (cytoplasme G + noyau B) donne une souris blanche : c'est donc le noyau qui commande le caractère." }
+        ],
+        intrus: [
+          { items: ["Groupe sanguin", "Couleur des yeux", "Cicatrices", "Drépanocytose"], odd: 2, exp: "Les cicatrices sont des caractères non héréditaires (acquis) ; les autres sont héréditaires." },
+          { items: ["Bronzage", "Musculature", "Forme du nez", "Dépigmentation"], odd: 2, exp: "La forme du nez est un caractère héréditaire ; les trois autres dépendent du mode de vie." }
+        ],
+        determiner: [
+          { clue: "Portion d'un chromosome qui commande l'expression d'un caractère héréditaire précis.", answer: "Un gène", opts: ["Un gène", "Un caryotype", "Un cytoplasme", "Un gamète"] },
+          { clue: "Schéma représentant les ascendants et descendants d'une famille pour suivre un caractère.", answer: "Arbre généalogique", opts: ["Sismogramme", "Arbre généalogique", "Frottis sanguin", "Caryotype"] }
+        ],
+        flashcards: [
+          { f: "Caryotype homme vs femme", b: "Femme : 22 paires + XX. Homme : 22 paires + XY (total = 46 chromosomes)." },
+          { f: "Gène vs Génome", b: "Gène = portion d'un chromosome commandant un caractère. Génome = ensemble des gènes d'une cellule." }
+        ]
+      },
+
+      // ---------------------- LEÇON 10 ----------------------
+      {
+        id: 10,
+        part: "Sciences de la Vie",
+        theme: "Thème V : Agressions contre l'homme",
+        title: "La contamination par les microorganismes",
+        shortTitle: "Microbes & hygiène",
+        icon: "microscope",
+        duration: "6 h",
+        revision: [
+          {
+            heading: "1. Diversité des microbes",
+            points: [
+              "<strong>Microbes (microorganismes)</strong> : êtres vivants microscopiques (invisibles à l'œil nu).",
+              "<strong>Pathogènes</strong> : provoquent une maladie (ex. Plasmodium, VIH, bacille de Koch).",
+              "<strong>Non pathogènes</strong> : ne provoquent pas de maladie (ex. flore intestinale et vaginale).",
+              "<strong>Utiles</strong> : bénéfiques (ex. bactérie du yaourt, Penicillium, levure de bière)."
+            ]
+          },
+          {
+            heading: "2. Contamination, prolifération & infections",
+            points: [
+              "<strong>Voies de pénétration</strong> : cutanée (peau), respiratoire (nez), buccale (bouche), sexuelle (organes génitaux), sanguine (piqûre/injection).",
+              "<strong>Contagion</strong> : transmission directe (contact avec le malade) ou indirecte (insecte vecteur, objet souillé).",
+              "<strong>Prolifération</strong> : multiplication des microbes dans l'organisme.",
+              "<strong>Septicémie</strong> : envahissement généralisé par les microbes (dans le sang/organes) qui s'y multiplient.",
+              "<strong>Toxémie</strong> : microbe localisé qui libère des toxines se répandant vers des organes cibles (ex. tétanos)."
+            ]
+          },
+          {
+            heading: "3. Prévention & barrières naturelles",
+            points: [
+              "<strong>Antisepsie</strong> : détruire les microbes présents dans une plaie avec un produit chimique (alcool, eau de Javel diluée, mercurochrome).",
+              "<strong>Asepsie</strong> : méthode préventive consistant à stériliser (chauffer) instruments et milieux (bloc opératoire) pour éviter toute contamination.",
+              "<strong>Barrières naturelles</strong> : peau (épaisseur et acidité), larmes et mucus, cils (poussière et microbes).",
+              "<strong>Prévention des IST</strong> : abstinence, préservatifs masculin/féminin, dépistage régulier."
+            ]
+          }
+        ],
+        qcm: [
+          { q: "Quelle est la différence entre asepsie et antisepsie ?", opts: ["C'est la même chose", "Asepsie = prévenir/stériliser ; antisepsie = détruire sur une plaie", "Asepsie = antibiotique ; antisepsie = vaccin", "Antisepsie = stériliser la salle"], ans: 1, exp: "L'asepsie prévient la contamination (stérilisation) ; l'antisepsie détruit les microbes déjà présents dans une plaie." },
+          { q: "Comment appelle-t-on une infection où le microbe reste localisé mais libère des toxines ?", opts: ["Septicémie", "Toxémie", "Symbiose", "Contagion directe"], ans: 1, exp: "Toxémie = sécrétion de toxines par un microbe localisé. Septicémie = envahissement par les microbes eux-mêmes." },
+          { q: "Quel exemple correspond à un microbe utile ?", opts: ["VIH", "Plasmodium", "Levure de bière / bactérie du yaourt", "Bacille de Koch"], ans: 2, exp: "Les levures de bière, bactéries du yaourt et Penicillium sont des microbes utiles." }
+        ],
+        intrus: [
+          { items: ["Peau", "Larmes", "Cils", "Alcool à 70°"], odd: 3, exp: "L'alcool est un antiseptique chimique ; les trois autres sont des barrières naturelles de l'organisme." },
+          { items: ["VIH", "Bacille de Koch", "Plasmodium", "Bactérie du yaourt"], odd: 3, exp: "La bactérie du yaourt est utile ; les trois autres sont des microbes pathogènes." }
+        ],
+        determiner: [
+          { clue: "Méthode préventive visant à stériliser les instruments et les milieux afin d'éviter toute contamination.", answer: "L'asepsie", opts: ["L'antisepsie", "L'asepsie", "La toxémie", "La prolifération"] },
+          { clue: "Bactéries en forme de bâtonnets.", answer: "Les bacilles", opts: ["Les coques", "Les bacilles", "Les streptocoques", "Les staphylocoques"] }
+        ],
+        flashcards: [
+          { f: "Antisepsie vs Asepsie", b: "Antisepsie = CURATIF (détruire dans une plaie avec alcool/mercurochrome). Asepsie = PRÉVENTIF (stériliser instruments/salle)." },
+          { f: "Septicémie vs Toxémie", b: "Septicémie = microbes envahissent le sang/corps. Toxémie = toxines libérées par un microbe localisé." }
+        ]
+      },
+
+      // ---------------------- LEÇON 11 ----------------------
+      {
+        id: 11,
+        part: "Sciences de la Terre",
+        theme: "Thème VI : Volcanisme & Roches",
+        title: "Le volcanisme",
+        shortTitle: "Le volcanisme",
+        icon: "flame",
+        duration: "10 h",
+        revision: [
+          {
+            heading: "1. Manifestations & appareil volcanique",
+            points: [
+              "<strong>Signes précurseurs</strong> : séismes (tremblements de terre), grondements, émanations de gaz, fissures, gonflement du sommet.",
+              "<strong>Appareil volcanique</strong> : chambre magmatique (en profondeur) → cheminée (conduit) → cratère → cône (ou dôme si lave très visqueuse).",
+              "<strong>Produits rejetés</strong> : <strong>solides</strong> (cendres < 2 mm, lapillis, scories, blocs, bombes > 65 mm), <strong>liquides</strong> (lave 500–1300 °C), <strong>gazeux</strong> (CO₂, méthane, soufre)."
+            ]
+          },
+          {
+            heading: "2. Deux types d'éruptions",
+            table: {
+              headers: ["Critère", "Effusive (« volcans rouges »)", "Explosive"],
+              rows: [
+                ["Lave", "Fluide, pauvre en gaz", "Visqueuse, très riche en gaz"],
+                ["Manifestations", "Coulées de lave, peu violent", "Violentes explosions, nuées ardentes"],
+                ["Danger", "Moins dangereux (ex. Piton de la Fournaise)", "Très dangereux (ex. Ceinture de feu)"]
+              ]
+            }
+          },
+          {
+            heading: "3. Répartition, dangers & prévention",
+            points: [
+              "<strong>Localisation</strong> : principalement autour du Pacifique (<strong>ceinture de feu du Pacifique</strong>) et le long des <strong>dorsales médio-océaniques</strong>.",
+              "<strong>Intérêts</strong> : les cendres volcaniques fertilisent les sols.",
+              "<strong>Prévision</strong> : instruments de mesure (sismographe, GPS, distansomètre, thermomètres), cartes d'aléas, évacuation."
+            ]
+          }
+        ],
+        qcm: [
+          { q: "Quelles sont les propriétés de la lave lors d'une éruption explosive ?", opts: ["Fluide et pauvre en gaz", "Visqueuse et très riche en gaz", "Froide et solide", "Uniquement liquide sans gaz"], ans: 1, exp: "Une lave visqueuse et riche en gaz retient les gaz → explosions violentes et nuées ardentes." },
+          { q: "Quel est l'exemple de volcan effusif (« volcan rouge ») cité dans le cours ?", opts: ["Mont Fuji", "Piton de la Fournaise", "Krakatoa", "Etna explosif"], ans: 1, exp: "Le Piton de la Fournaise (Île de la Réunion) est l'exemple type de volcan effusif." },
+          { q: "Quelle est la taille des bombes volcaniques ?", opts: ["< 2 mm", "Taille d'un pois", "Diamètre supérieur à 65 mm", "1 mm"], ans: 2, exp: "Cendres < 2 mm · Lapillis = pois · Scories = œuf · Bombes > 65 mm." }
+        ],
+        intrus: [
+          { items: ["Cendres", "Lapillis", "Bombes", "CO₂"], odd: 3, exp: "Le CO₂ est un produit gazeux ; les trois autres sont des produits solides rejetés par le volcan." },
+          { items: ["Chambre magmatique", "Cheminée", "Cratère", "Épicentre"], odd: 3, exp: "L'épicentre appartient au vocabulaire des séismes, pas de l'appareil volcanique." }
+        ],
+        determiner: [
+          { clue: "Mélange brûlant de cendres, de magma et de gaz qui dévale rapidement les flancs du volcan.", answer: "Nuée ardente (coulée pyroclastique)", opts: ["Lave fluide", "Nuée ardente (coulée pyroclastique)", "Lapilli", "Dorsale"] },
+          { clue: "Réservoir en profondeur où s'accumule le magma avant l'éruption.", answer: "Chambre magmatique", opts: ["Cratère", "Cheminée", "Chambre magmatique", "Cône"] }
+        ],
+        flashcards: [
+          { f: "Effusive vs Explosive", b: "Effusive : lave fluide, coulées (« volcans rouges »). Explosive : lave visqueuse, explosions, nuées ardentes." },
+          { f: "Localisation des volcans", b: "Ceinture de feu du Pacifique et dorsales médio-océaniques." }
+        ]
+      },
+
+      // ---------------------- LEÇON 12 ----------------------
+      {
+        id: 12,
+        part: "Sciences de la Terre",
+        theme: "Thème VI : Volcanisme & Roches",
+        title: "La formation des roches magmatiques",
+        shortTitle: "Roches magmatiques",
+        icon: "gem",
+        duration: "4 h",
+        revision: [
+          {
+            heading: "1. Origine des roches magmatiques",
+            points: [
+              "Résultent du <strong>refroidissement, de la solidification et de la cristallisation</strong> du magma.",
+              "3 étapes : fusion de la roche du manteau supérieur → montée du magma (moins dense) → refroidissement et solidification."
+            ]
+          },
+          {
+            heading: "2. Les 3 types de roches selon le refroidissement",
+            table: {
+              headers: ["Type de roche", "Lieu & vitesse", "Texture", "Exemples"],
+              rows: [
+                ["Plutoniques (intrusives)", "En profondeur, très lent", "Grenue (grands cristaux / phénocristaux, pas de verre)", "Granite, gabbro"],
+                ["Hypovolcaniques", "Semi-profondeur, assez lent", "Microlitique (grains très fins)", "Roches de filons"],
+                ["Volcaniques (effusives)", "En surface, rapide", "Microlitique ou vitreuse (verre)", "Basalte, rhyolite, andésite"]
+              ]
+            }
+          },
+          {
+            heading: "3. Classification",
+            points: [
+              "Selon la <strong>texture</strong> : grenue, microlitique, ophitique, vitreuse.",
+              "Selon la <strong>teneur en silice</strong> : granitiques (riches en silice), intermédiaires (~60 %), basaltiques (pauvres : 45–52 %), ultrabasiques (< 45 %)."
+            ]
+          }
+        ],
+        qcm: [
+          { q: "Quelle est la texture d'une roche plutonique comme le granite ?", opts: ["Texture vitreuse", "Texture grenue (entièrement cristallisée)", "Texture gazeuse", "Sans aucun cristal"], ans: 1, exp: "Le refroidissement très lent en profondeur donne une texture grenue à grands cristaux jointifs (phénocristaux)." },
+          { q: "À quoi est due la présence de verre (texture vitreuse) dans une roche volcanique ?", opts: ["Au refroidissement très lent", "Au refroidissement très rapide en surface", "À l'érosion", "À la présence d'eau"], ans: 1, exp: "En surface, la grande différence de température refroidit le magma très vite, empêchant la cristallisation." }
+        ],
+        intrus: [
+          { items: ["Basalte", "Rhyolite", "Andésite", "Granite"], odd: 3, exp: "Le granite est une roche plutonique (profondeur) ; les autres sont des roches volcaniques (surface)." },
+          { items: ["Refroidissement lent", "Texture grenue", "Phénocristaux", "Verre volcanique"], odd: 3, exp: "Le verre résulte d'un refroidissement rapide en surface." }
+        ],
+        determiner: [
+          { clue: "Roche magmatique formée très profondément par refroidissement très lent du magma.", answer: "Roche plutonique (ex. granite)", opts: ["Roche volcanique", "Roche plutonique (ex. granite)", "Roche sédimentaire", "Lave fluide"] },
+          { clue: "Grands cristaux visibles à l'œil nu dans une roche à texture grenue.", answer: "Phénocristaux", opts: ["Microlites", "Phénocristaux", "Lapillis", "Scories"] }
+        ],
+        flashcards: [
+          { f: "Lien vitesse de refroidissement / cristaux", b: "Très lent (profondeur) → grands cristaux (grenue). Rapide (surface) → petits cristaux/verre (microlitique/vitreuse)." }
+        ]
+      },
+
+      // ---------------------- LEÇON 13 ----------------------
+      {
+        id: 13,
+        part: "Sciences de la Terre",
+        theme: "Thème VII : Séismes & Globe",
+        title: "Les séismes et la structure du globe",
+        shortTitle: "Séismes & globe",
+        icon: "globe",
+        duration: "8 h",
+        revision: [
+          {
+            heading: "1. Manifestations, magnitude et intensité",
+            points: [
+              "<strong>Séisme</strong> : rupture brutale de roches en profondeur (faille) libérant de l'énergie → secousses (prémonitoires puis répliques) et parfois <strong>tsunami</strong> en mer.",
+              "<strong>Foyer (hypocentre)</strong> : lieu de rupture des roches en profondeur.",
+              "<strong>Épicentre</strong> : point à la surface à la verticale du foyer (secousses maximales).",
+              "<strong>Magnitude (échelle de Richter)</strong> : mesure l'<strong>énergie libérée</strong> (échelle ouverte, logarithmique).",
+              "<strong>Intensité (échelle MSK)</strong> : mesure les <strong>dégâts et effets ressentis</strong> (12 degrés en chiffres romains : I à XII)."
+            ]
+          },
+          {
+            heading: "2. Sismographe et ondes sismiques",
+            points: [
+              "<strong>Sismographe</strong> : appareil qui enregistre les ondes (socle + pendule immobile). Le tracé obtenu s'appelle un <strong>sismogramme</strong>.",
+              "<strong>Ondes P (primaires)</strong> : les plus rapides, compression, traversent <strong>solides et fluides</strong>.",
+              "<strong>Ondes S (secondaires)</strong> : cisaillement, plus lentes, ne traversent <strong>QUE les solides</strong>.",
+              "<strong>Ondes L</strong> : dernières, de grande amplitude, se propagent uniquement en surface (très destructrices)."
+            ]
+          },
+          {
+            heading: "3. Structure interne du globe & Discontinuités",
+            table: {
+              headers: ["Discontinuité", "Couches séparées"],
+              rows: [
+                ["Moho (Mohorovičić)", "Croûte (océanique 7 km / continentale 30 km) ↔ Manteau supérieur"],
+                ["Gutenberg", "Manteau inférieur (2900 km) ↔ Noyau externe (liquide)"],
+                ["Lehmann", "Noyau externe liquide (5100 km) ↔ Noyau interne solide (graine)"]
+              ]
+            }
+          },
+          {
+            heading: "4. Répartition & Protection",
+            points: [
+              "<strong>Lithosphère</strong> (rigide, ~100 km) = croûtes + manteau supérieur. Repose sur l'<strong>asthénosphère</strong>.",
+              "<strong>Zones actives</strong> : ceinture de feu du Pacifique, dorsales océaniques, limite Eurasie–Afrique.",
+              "<strong>Protection</strong> : constructions <strong>parasismiques</strong>, éviter les reliefs/pentes instables, informer et préparer les populations."
+            ]
+          }
+        ],
+        qcm: [
+          { q: "Que mesure l'échelle de Richter ?", opts: ["Les dégâts matériels (I à XII)", "La magnitude (énergie libérée)", "La vitesse du vent", "La température du magma"], ans: 1, exp: "Richter mesure la magnitude (énergie libérée) ; MSK mesure l'intensité (dégâts en chiffres romains I à XII)." },
+          { q: "Quelles ondes sismiques ne se propagent QUE dans les milieux solides ?", opts: ["Les ondes P", "Les ondes S", "Les ondes sonores", "Aucune onde"], ans: 1, exp: "Les ondes P traversent solides et fluides ; les ondes S (transversales) ne traversent que les solides." },
+          { q: "Quelle discontinuité sépare la croûte du manteau supérieur ?", opts: ["Gutenberg", "Lehmann", "Moho", "Richter"], ans: 2, exp: "Moho : croûte/manteau · Gutenberg : manteau/noyau externe · Lehmann : noyau externe/noyau interne." },
+          { q: "Comment appelle-t-on le lieu exact de rupture des roches en profondeur ?", opts: ["L'épicentre", "Le foyer (hypocentre)", "Le cratère", "Le sismogramme"], ans: 1, exp: "Le foyer (hypocentre) est en profondeur ; l'épicentre est à la surface juste au-dessus." }
+        ],
+        intrus: [
+          { items: ["Moho", "Gutenberg", "Lehmann", "Richter"], odd: 3, exp: "Richter est l'échelle de magnitude des séismes ; les trois autres sont des discontinuités du globe." },
+          { items: ["Ondes P", "Ondes S", "Ondes L", "Fibrine"], odd: 3, exp: "La fibrine est une protéine sanguine (Leçon 3), pas une onde sismique." }
+        ],
+        determiner: [
+          { clue: "Tracé obtenu grâce à un sismographe enregistrant les vibrations d'un séisme.", answer: "Un sismogramme", opts: ["Un sismogramme", "Un caryotype", "Un frottis", "Une faille"] },
+          { clue: "Couche rigide de ~100 km formée des croûtes et du manteau supérieur.", answer: "La lithosphère", opts: ["L'asthénosphère", "La lithosphère", "La graine", "Le noyau externe"] }
+        ],
+        flashcards: [
+          { f: "3 discontinuités (de haut en bas)", b: "Moho (croûte/manteau) → Gutenberg (2900 km, manteau/noyau ext.) → Lehmann (5100 km, noyau ext./graine)." },
+          { f: "Foyer vs Épicentre", b: "Foyer (hypocentre) = profondeur (rupture). Épicentre = surface (verticale du foyer, secousses max)." }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // ÉTAT PERSISTANT (localStorage sécurisé)
+    // =========================================================================
+    const STORE_KEY = "svt_4e_guide_v1";
+    const DEFAULT_STATE = {
+      theme: "light",
+      xp: 0,
+      completedLessons: [],
+      lessonScores: {}, // { lessonId: { qcm: pct, ... } }
+      activeView: "home",
+      activeLessonId: 1,
+      activeLessonTab: "revision"
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(raw) };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    // =========================================================================
+    // CONFIGURATION ADMINISTRATEUR (BLOCAGE / DÉBLOCAGE DES LEÇONS)
+    // =========================================================================
+    // Pour bloquer des leçons par défaut pour tous les élèves lors de la mise en ligne,
+    // modifiez simplement la liste ci-dessous (ex: [5, 6, 7, 8, 9, 10, 11, 12, 13]).
+    const DEFAULT_LOCKED_LESSONS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+    const DEFAULT_LOCK_MESSAGE = "Cette leçon n'a pas encore été vue en classe. Révise d'abord les leçons débloquées !";
+    const ADMIN_STORE_KEY = "svt_4e_admin_cfg_v1";
+
+    function simpleHash(str) {
+      let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return "h_" + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+    }
+
+    const DEFAULT_ADMIN_PIN_HASH = simpleHash("2026");
+
+    const DEFAULT_LOCKED_SNAPSHOT = JSON.stringify(
+      Array.from(new Set(DEFAULT_LOCKED_LESSONS.map(Number).filter(n => !isNaN(n)))).sort((a, b) => a - b)
+    );
+
+    const DEFAULT_ADMIN_CFG = {
+      pinHash: DEFAULT_ADMIN_PIN_HASH,
+      lockedLessons: [...DEFAULT_LOCKED_LESSONS],
+      defaultLockedSnapshot: DEFAULT_LOCKED_SNAPSHOT,
+      lockMessage: DEFAULT_LOCK_MESSAGE,
+      lockQuizToUnlocked: true,
+      remoteConfigUrl: "",
+      updatedAt: ""
+    };
+
+    function sanitizeLessonIds(arr) {
+      if (!Array.isArray(arr)) return [];
+      const valid = new Set(LESSONS.map(l => l.id));
+      return Array.from(new Set(arr.map(n => Number(n)).filter(n => valid.has(n)))).sort((a, b) => a - b);
+    }
+
+    function loadAdminCfg() {
+      try {
+        const raw = localStorage.getItem(ADMIN_STORE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_ADMIN_CFG));
+        const parsed = JSON.parse(raw);
+        const merged = {
+          ...JSON.parse(JSON.stringify(DEFAULT_ADMIN_CFG)),
+          ...parsed,
+          lockedLessons: sanitizeLessonIds(parsed.lockedLessons)
+        };
+        // Si DEFAULT_LOCKED_LESSONS a été modifié sur GitHub puis republié,
+        // on met automatiquement à jour la liste chez tous les élèves (même anciens visiteurs).
+        if (parsed.defaultLockedSnapshot !== DEFAULT_LOCKED_SNAPSHOT) {
+          merged.lockedLessons = sanitizeLessonIds(DEFAULT_LOCKED_LESSONS);
+          merged.defaultLockedSnapshot = DEFAULT_LOCKED_SNAPSHOT;
+          try { localStorage.setItem(ADMIN_STORE_KEY, JSON.stringify(merged)); } catch (e) {}
+        }
+        return merged;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_ADMIN_CFG));
+      }
+    }
+
+    function saveAdminCfg() {
+      adminCfg.updatedAt = new Date().toISOString();
+      try { localStorage.setItem(ADMIN_STORE_KEY, JSON.stringify(adminCfg)); } catch (e) {}
+    }
+
+    function isLessonLocked(id) {
+      return adminCfg.lockedLessons.includes(Number(id));
+    }
+
+    function getUnlockedLessons() {
+      return LESSONS.filter(l => !isLessonLocked(l.id));
+    }
+
+    function parseUrlLocks() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has("bloque")) {
+          const val = params.get("bloque").trim();
+          const ids = val === "" || val === "aucun" ? [] : sanitizeLessonIds(val.split(","));
+          adminCfg.lockedLessons = ids;
+          if (params.get("msg")) adminCfg.lockMessage = params.get("msg").slice(0, 220);
+          saveAdminCfg();
+          return true;
+        }
+        if (params.has("cours")) {
+          const val = params.get("cours").trim();
+          const unlocked = val === "" || val === "aucun" ? [] : sanitizeLessonIds(val.split(","));
+          adminCfg.lockedLessons = LESSONS.map(l => l.id).filter(id => !unlocked.includes(id));
+          if (params.get("msg")) adminCfg.lockMessage = params.get("msg").slice(0, 220);
+          saveAdminCfg();
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    async function syncRemoteConfig(silent = true) {
+      const url = (adminCfg.remoteConfigUrl || "").trim();
+      if (!url) return false;
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (Array.isArray(data.locked)) {
+          adminCfg.lockedLessons = sanitizeLessonIds(data.locked);
+        } else if (Array.isArray(data.lockedLessons)) {
+          adminCfg.lockedLessons = sanitizeLessonIds(data.lockedLessons);
+        }
+        if (typeof data.message === "string" && data.message.trim()) {
+          adminCfg.lockMessage = data.message.trim().slice(0, 220);
+        } else if (typeof data.lockMessage === "string" && data.lockMessage.trim()) {
+          adminCfg.lockMessage = data.lockMessage.trim().slice(0, 220);
+        }
+        if (typeof data.lockQuizToUnlocked === "boolean") {
+          adminCfg.lockQuizToUnlocked = data.lockQuizToUnlocked;
+        }
+        saveAdminCfg();
+        if (!silent) toast("Synchronisation réussie avec la configuration en ligne.", "ok");
+        if (globalQuiz.items.length > 0 && adminCfg.lockQuizToUnlocked) initGlobalQuiz();
+        render();
+        return true;
+      } catch (e) {
+        if (!silent) toast("Impossible de charger le JSON distant. Vérifiez l'URL (CORS / accès public).", "err");
+        return false;
+      }
+    }
+
+    function showLockedModal(lesson) {
+      const title = lesson ? `Leçon ${lesson.id} verrouillée` : "Leçon verrouillée";
+      const body = adminCfg.lockMessage || DEFAULT_LOCK_MESSAGE;
+      openModal(title, body, [
+        { label: "Réviser les leçons ouvertes", primary: true, onClick: () => goView("home") }
+      ]);
+    }
+
+    let state = loadState();
+    let adminCfg = loadAdminCfg();
+    let isAdminAuth = false;
+    let adminLoginError = "";
+    let homeFilter = { part: "all", q: "" };
+    let quizState = { idx: 0, selected: null, ok: 0, done: false };
+    let intrusState = { idx: 0, picked: null };
+    let detState = { idx: 0, picked: null };
+    let flashState = { idx: 0, flipped: false };
+    let globalQuiz = { items: [], idx: 0, selected: null, ok: 0, done: false };
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+
+    function toast(msg, type = "info") {
+      const box = document.getElementById("toastBox");
+      const el = document.createElement("div");
+      const bg = type === "ok" ? "var(--success)" : type === "err" ? "var(--danger)" : "var(--primary)";
+      el.className = "rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-lg text-center animate-in";
+      el.style.backgroundColor = bg;
+      if (state.theme === "dark" && type === "info") el.style.color = "#0b1f1c";
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.remove(); }, 2200);
+    }
+
+    function addXp(n) {
+      state.xp += n;
+      saveState();
+      document.getElementById("xpBadge").textContent = `${state.xp} XP`;
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) {
+        toast("Audio non disponible sur ce téléphone.", "err");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "fr-FR";
+        u.rate = 0.95;
+        const vs = window.speechSynthesis.getVoices() || [];
+        const fr = vs.find(v => v.lang && v.lang.toLowerCase().startsWith("fr"));
+        if (fr) u.voice = fr;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function stopSpeak() {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function icons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
+    }
+
+    function openModal(title, text, buttons) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalText").textContent = text;
+      const box = document.getElementById("modalBtns");
+      box.innerHTML = "";
+      buttons.forEach(b => {
+        const btn = document.createElement("button");
+        btn.className = b.primary ? "btn-primary px-4 py-2 text-xs" : "btn-ghost px-4 py-2 text-xs";
+        if (b.danger) {
+          btn.style.backgroundColor = "var(--danger)";
+          btn.style.color = "#fff";
+          btn.style.borderRadius = "0.75rem";
+          btn.style.fontWeight = "600";
+        }
+        btn.textContent = b.label;
+        btn.addEventListener("click", () => {
+          document.getElementById("modalBg").classList.add("hidden");
+          document.getElementById("modalBg").classList.remove("flex");
+          if (b.onClick) b.onClick();
+        });
+        box.appendChild(btn);
+      });
+      const bg = document.getElementById("modalBg");
+      bg.classList.remove("hidden");
+      bg.classList.add("flex");
+    }
+
+    // =========================================================================
+    // NAVIGATION
+    // =========================================================================
+    function goView(view, lessonId) {
+      stopSpeak();
+      const targetLessonId = lessonId || state.activeLessonId;
+
+      if (view === "lesson" && isLessonLocked(targetLessonId) && !isAdminAuth) {
+        const l = LESSONS.find(x => x.id === Number(targetLessonId));
+        showLockedModal(l);
+        return;
+      }
+
+      state.activeView = view;
+      if (lessonId) {
+        state.activeLessonId = lessonId;
+        state.activeLessonTab = "revision";
+        quizState = { idx: 0, selected: null, ok: 0, done: false };
+        intrusState = { idx: 0, picked: null };
+        detState = { idx: 0, picked: null };
+        flashState = { idx: 0, flipped: false };
+      }
+      if (view === "global-quiz") {
+        const pool = getQuizPool();
+        if (pool.length === 0) {
+          openModal("Défi mixte indisponible", "Aucune leçon n'est actuellement débloquée par l'enseignant.", [{ label: "Compris", primary: true }]);
+          state.activeView = "home";
+        } else if (globalQuiz.items.length === 0) {
+          initGlobalQuiz();
+        }
+      }
+      if (view !== "admin") saveState();
+
+      document.querySelectorAll("[data-nav]").forEach(b => {
+        b.classList.toggle("active", b.dataset.nav === state.activeView);
+      });
+
+      const sub = document.getElementById("topSubTitle");
+      const unlockedCount = getUnlockedLessons().length;
+      if (state.activeView === "lesson") {
+        const l = LESSONS.find(x => x.id === state.activeLessonId);
+        sub.textContent = l ? `Leçon ${l.id} · ${l.shortTitle}` : "Révision";
+      } else if (state.activeView === "admin") {
+        sub.textContent = isAdminAuth ? "Espace enseignant · Connecté" : "Espace enseignant · Connexion";
+      } else if (adminCfg.lockedLessons.length > 0) {
+        sub.textContent = `${unlockedCount} / ${LESSONS.length} leçons débloquées`;
+      } else {
+        sub.textContent = "13 leçons · Programme complet";
+      }
+
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function render() {
+      document.body.setAttribute("data-theme", state.theme);
+      document.getElementById("xpBadge").textContent = `${state.xp} XP`;
+      const adminDot = document.getElementById("adminActiveDot");
+      const adminBtn = document.getElementById("adminToggleBtn");
+      if (adminDot) adminDot.classList.toggle("hidden", !isAdminAuth);
+      if (adminBtn) adminBtn.style.color = isAdminAuth ? "var(--accent)" : "";
+
+      const main = document.getElementById("appMain");
+      if (state.activeView === "home") renderHome(main);
+      else if (state.activeView === "lesson") renderLesson(main);
+      else if (state.activeView === "global-quiz") renderGlobalQuiz(main);
+      else if (state.activeView === "progress") renderProgress(main);
+      else if (state.activeView === "admin") renderAdmin(main);
+      icons();
+    }
+
+    // =========================================================================
+    // VIEW 1: ACCUEIL (SOMMAIRE DES 13 LEÇONS)
+    // =========================================================================
+    function renderHome(main) {
+      const unlockedLessons = getUnlockedLessons();
+      const totalDenom = unlockedLessons.length || LESSONS.length;
+      const doneUnlocked = unlockedLessons.filter(l => state.completedLessons.includes(l.id)).length;
+      const doneCount = adminCfg.lockedLessons.length > 0 ? doneUnlocked : state.completedLessons.length;
+      const pct = unlockedLessons.length > 0 ? Math.round((doneCount / totalDenom) * 100) : 0;
+      const resumeLesson = !isLessonLocked(state.activeLessonId)
+        ? LESSONS.find(l => l.id === state.activeLessonId)
+        : (unlockedLessons[0] || null);
+
+      const q = homeFilter.q.trim().toLowerCase();
+      const filtered = LESSONS.filter(l => {
+        const matchPart = homeFilter.part === "all" || l.part === homeFilter.part;
+        const matchQ = !q || l.title.toLowerCase().includes(q) || l.theme.toLowerCase().includes(q) || `leçon ${l.id}`.includes(q) || `lecon ${l.id}`.includes(q);
+        return matchPart && matchQ;
+      });
+
+      const part1 = filtered.filter(l => l.part === "Sciences de la Vie");
+      const part2 = filtered.filter(l => l.part === "Sciences de la Terre");
+
+      const lessonCard = (l) => {
+        const done = state.completedLessons.includes(l.id);
+        const locked = isLessonLocked(l.id);
+        const isEarth = l.part === "Sciences de la Terre";
+        return `
+          <button data-open-lesson="${l.id}" class="card ${locked ? 'lesson-locked' : ''} p-3.5 text-left w-full flex items-center gap-3 hover:border-teal-600 transition active:scale-[0.99]">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background-color: ${locked ? 'var(--surface-2)' : (isEarth ? 'var(--earth-soft)' : 'var(--primary-soft)')}; color: ${locked ? 'var(--muted)' : (isEarth ? 'var(--earth)' : 'var(--primary)')};">
+              <i data-lucide="${locked ? 'lock' : l.icon}" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center flex-wrap gap-1.5 text-[11px] font-bold" style="color: ${locked ? 'var(--muted)' : (isEarth ? 'var(--earth)' : 'var(--primary)')};">
+                <span>Leçon ${l.id}</span>
+                <span>•</span>
+                <span class="truncate" style="color: var(--muted);">${escapeHtml(l.duration)}</span>
+                ${locked ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold" style="background-color: var(--danger-soft); color: var(--danger);">Verrouillée</span>` : ""}
+              </div>
+              <div class="font-bold text-sm leading-snug line-clamp-2">${escapeHtml(l.title)}</div>
+              <div class="text-[11px] truncate" style="color: var(--muted);">${locked ? (isAdminAuth ? "Aperçu admin disponible" : "Pas encore vue en classe") : escapeHtml(l.theme)}</div>
+            </div>
+            <div class="shrink-0">
+              ${locked
+                ? `<span class="w-7 h-7 rounded-full flex items-center justify-center" style="background-color: var(--surface-2); color: var(--muted);"><i data-lucide="${isAdminAuth ? 'eye' : 'lock'}" class="w-4 h-4"></i></span>`
+                : done
+                  ? `<span class="w-7 h-7 rounded-full flex items-center justify-center" style="background-color: var(--success-soft); color: var(--success);"><i data-lucide="check" class="w-4 h-4"></i></span>`
+                  : `<i data-lucide="chevron-right" class="w-4 h-4" style="color: var(--muted);"></i>`
+              }
+            </div>
+          </button>
+        `;
+      };
+
+      main.innerHTML = `
+        <!-- Hero Compact Mobile -->
+        <div class="card p-4 sm:p-5 space-y-3" style="background: linear-gradient(135deg, var(--primary-soft) 0%, var(--surface) 75%);">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wide" style="color: var(--primary);">Classe de 4ᵉ · Programme officiel</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold leading-tight mt-0.5">Révise tes 13 leçons de SVT facilement !</h1>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span>${adminCfg.lockedLessons.length > 0 ? "Progression (leçons débloquées)" : "Progression globale"}</span>
+              <span style="color: var(--primary);">${doneCount} / ${unlockedLessons.length} leçons (${pct}%)</span>
+            </div>
+            <div class="progress-track h-2.5"><div class="progress-fill" style="width: ${pct}%;"></div></div>
+          </div>
+          ${isAdminAuth ? `
+            <div class="rounded-xl px-3 py-2 text-[11px] font-bold flex items-center justify-between gap-2" style="background-color: var(--accent-soft); color: var(--text);">
+              <span>Mode Enseignant actif (${adminCfg.lockedLessons.length} verrouillée${adminCfg.lockedLessons.length > 1 ? "s" : ""})</span>
+              <button id="bannerOpenAdmin" class="underline shrink-0" style="color: var(--primary);">Gérer</button>
+            </div>
+          ` : ""}
+          <div class="flex gap-2 pt-1">
+            ${resumeLesson ? `
+              <button data-resume-lesson="${resumeLesson.id}" class="btn-primary px-4 py-2 text-xs flex-1 flex items-center justify-center gap-1.5">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>Reprendre la leçon ${resumeLesson.id}
+              </button>
+            ` : `
+              <button disabled class="btn-ghost px-4 py-2 text-xs flex-1 flex items-center justify-center gap-1.5 opacity-60">
+                <i data-lucide="lock" class="w-3.5 h-3.5"></i>Aucune leçon ouverte
+              </button>
+            `}
+            <button id="homeStartGlobal" class="btn-ghost px-3 py-2 text-xs flex items-center gap-1.5">
+              <i data-lucide="zap" class="w-3.5 h-3.5" style="color: var(--accent);"></i>Défi mixte
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="space-y-2.5">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" style="color: var(--muted);"></i>
+            <input id="homeSearch" type="text" value="${escapeHtml(homeFilter.q)}" placeholder="Rechercher une leçon (ex. digestion, sang, séismes)..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2" style="background-color: var(--surface); border-color: var(--border); color: var(--text);" />
+          </div>
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button data-part-filter="all" class="pill-tab ${homeFilter.part === 'all' ? 'active' : ''}">Toutes (13)</button>
+            <button data-part-filter="Sciences de la Vie" class="pill-tab ${homeFilter.part === 'Sciences de la Vie' ? 'active' : ''}">Sciences de la Vie (1–10)</button>
+            <button data-part-filter="Sciences de la Terre" class="pill-tab ${homeFilter.part === 'Sciences de la Terre' ? 'active' : ''}">Sciences de la Terre (11–13)</button>
+          </div>
+        </div>
+
+        ${part1.length > 0 ? `
+          <section class="space-y-2.5">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider px-1" style="color: var(--primary);">1ʳᵉ Partie : Sciences de la Vie (Leçons 1 à 10)</h2>
+            <div class="space-y-2">${part1.map(lessonCard).join("")}</div>
+          </section>
+        ` : ""}
+
+        ${part2.length > 0 ? `
+          <section class="space-y-2.5">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider px-1" style="color: var(--earth);">2ᵉ Partie : Sciences de la Terre (Leçons 11 à 13)</h2>
+            <div class="space-y-2">${part2.map(lessonCard).join("")}</div>
+          </section>
+        ` : ""}
+      `;
+
+      main.querySelectorAll("[data-open-lesson]").forEach(b => b.addEventListener("click", () => goView("lesson", Number(b.dataset.openLesson))));
+      main.querySelectorAll("[data-resume-lesson]").forEach(b => b.addEventListener("click", () => goView("lesson", Number(b.dataset.resumeLesson))));
+      main.querySelector("#homeStartGlobal").addEventListener("click", () => { initGlobalQuiz(); goView("global-quiz"); });
+      const bAdmin = main.querySelector("#bannerOpenAdmin");
+      if (bAdmin) bAdmin.addEventListener("click", () => goView("admin"));
+
+      main.querySelectorAll("[data-part-filter]").forEach(b => b.addEventListener("click", () => {
+        homeFilter.part = b.dataset.partFilter;
+        renderHome(main);
+        icons();
+      }));
+
+      const search = main.querySelector("#homeSearch");
+      search.addEventListener("input", e => {
+        homeFilter.q = e.target.value;
+        const pos = e.target.selectionStart;
+        renderHome(main);
+        const nxt = document.getElementById("homeSearch");
+        if (nxt) { nxt.focus(); nxt.setSelectionRange(pos, pos); }
+        icons();
+      });
+    }
+
+    // =========================================================================
+    // VIEW 2: LEÇON (5 SECTIONS INTERACTIVES)
+    // =========================================================================
+    function renderLesson(main) {
+      const l = LESSONS.find(x => x.id === state.activeLessonId) || LESSONS[0];
+      const isDone = state.completedLessons.includes(l.id);
+      const isEarth = l.part === "Sciences de la Terre";
+      const tabs = [
+        { id: "revision", label: "📖 Révision" },
+        { id: "qcm", label: `✅ QCM (${l.qcm.length})` },
+        { id: "intrus", label: `🔍 Intrus (${l.intrus.length})` },
+        { id: "determiner", label: `🧠 Déterminer (${l.determiner.length})` },
+        { id: "flash", label: `🃏 Flashcards (${l.flashcards.length})` }
+      ];
+
+      const adminLockedPreview = isLessonLocked(l.id) && isAdminAuth;
+      main.innerHTML = `
+        ${adminLockedPreview ? `
+          <div class="rounded-xl px-3.5 py-2.5 text-xs font-semibold flex items-center justify-between gap-2" style="background-color: var(--danger-soft); color: var(--danger);">
+            <span class="flex items-center gap-1.5"><i data-lucide="eye" class="w-4 h-4 shrink-0"></i>Aperçu admin : cette leçon est bloquée pour les élèves.</span>
+            <button id="previewBackAdmin" class="underline font-bold shrink-0">Gérer</button>
+          </div>
+        ` : ""}
+        <!-- Lesson header -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <button id="backToHomeBtn" class="btn-ghost px-3 py-1.5 text-xs flex items-center gap-1">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>Sommaire
+            </button>
+            <button id="toggleDoneBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5" style="background-color: ${isDone ? 'var(--success-soft)' : 'var(--surface-soft)'}; color: ${isDone ? 'var(--success)' : 'var(--text)'}; border: 1px solid ${isDone ? 'var(--success)' : 'var(--border)'};">
+              <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i>
+              ${isDone ? "Leçon révisée !" : "Marquer révisée"}
+            </button>
+          </div>
+
+          <div class="card p-4 space-y-1.5" style="border-left: 4px solid ${isEarth ? 'var(--earth)' : 'var(--primary)'};">
+            <div class="text-[11px] font-bold uppercase tracking-wide" style="color: ${isEarth ? 'var(--earth)' : 'var(--primary)'};">
+              Leçon ${l.id} / 13 · ${escapeHtml(l.theme)}
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold leading-snug">${escapeHtml(l.title)}</h1>
+          </div>
+
+          <!-- Section Tabs (scrollable on mobile) -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${tabs.map(t => `
+              <button data-ltab="${t.id}" class="pill-tab ${state.activeLessonTab === t.id ? 'active' : ''}">${t.label}</button>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- Section Content -->
+        <div id="lessonBody" class="animate-in"></div>
+
+        <!-- Prev / Next Lesson -->
+        <div class="flex items-center justify-between gap-2 pt-3 border-t" style="border-color: var(--border);">
+          <button id="prevLessonBtn" ${l.id <= 1 ? "disabled" : ""} class="btn-ghost px-3 py-2 text-xs flex items-center gap-1 ${l.id <= 1 ? 'opacity-40' : ''}">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>Leçon préc.
+          </button>
+          <span class="text-[11px] font-semibold" style="color: var(--muted);">${l.id} / 13</span>
+          <button id="nextLessonBtn" ${l.id >= LESSONS.length ? "disabled" : ""} class="btn-primary px-3.5 py-2 text-xs flex items-center gap-1 ${l.id >= LESSONS.length ? 'opacity-40' : ''}">
+            Leçon suiv.<i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `;
+
+      main.querySelector("#backToHomeBtn").addEventListener("click", () => goView("home"));
+      main.querySelector("#toggleDoneBtn").addEventListener("click", () => {
+        const i = state.completedLessons.indexOf(l.id);
+        if (i >= 0) {
+          state.completedLessons.splice(i, 1);
+        } else {
+          state.completedLessons.push(l.id);
+          addXp(20);
+          if (typeof confetti === "function") confetti({ particleCount: 30, spread: 50, origin: { y: 0.7 } });
+          toast(`Leçon ${l.id} maîtrisée ! +20 XP`, "ok");
+        }
+        saveState();
+        renderLesson(main);
+        icons();
+      });
+
+      main.querySelectorAll("[data-ltab]").forEach(b => b.addEventListener("click", () => {
+        stopSpeak();
+        state.activeLessonTab = b.dataset.ltab;
+        saveState();
+        renderLesson(main);
+        icons();
+      }));
+
+      const prevBtn = main.querySelector("#prevLessonBtn");
+      const nextBtn = main.querySelector("#nextLessonBtn");
+      if (l.id > 1) prevBtn.addEventListener("click", () => goView("lesson", l.id - 1));
+      if (l.id < LESSONS.length) nextBtn.addEventListener("click", () => goView("lesson", l.id + 1));
+
+      const pBack = main.querySelector("#previewBackAdmin");
+      if (pBack) pBack.addEventListener("click", () => goView("admin"));
+      const body = main.querySelector("#lessonBody");
+      if (state.activeLessonTab === "revision") renderRevisionTab(body, l);
+      else if (state.activeLessonTab === "qcm") renderQcmTab(body, l);
+      else if (state.activeLessonTab === "intrus") renderIntrusTab(body, l);
+      else if (state.activeLessonTab === "determiner") renderDeterminerTab(body, l);
+      else if (state.activeLessonTab === "flash") renderFlashTab(body, l);
+    }
+
+    // --- Section 1 : Révision ---
+    function renderRevisionTab(container, l) {
+      container.innerHTML = `
+        <div class="space-y-3">
+          ${l.revision.map((sec, idx) => `
+            <div class="card p-4 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-bold text-sm sm:text-base" style="color: var(--primary);">${escapeHtml(sec.heading)}</h2>
+                <button data-speak-sec="${idx}" class="btn-ghost px-2 py-1 text-[11px] flex items-center gap-1 shrink-0" title="Écouter ce résumé">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>Écouter
+                </button>
+              </div>
+              ${sec.points ? `
+                <ul class="space-y-2 text-sm leading-relaxed list-disc pl-4">
+                  ${sec.points.map(p => `<li>${p}</li>`).join("")}
+                </ul>
+              ` : ""}
+              ${sec.table ? `
+                <div class="overflow-x-auto rounded-lg">
+                  <table class="svt-table">
+                    <thead>
+                      <tr>${sec.table.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+                    </thead>
+                    <tbody>
+                      ${sec.table.rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("")}
+                    </tbody>
+                  </table>
+                </div>
+              ` : ""}
+            </div>
+          `).join("")}
+
+          <button id="goToQcmQuick" class="btn-primary w-full py-3 text-sm flex items-center justify-center gap-2">
+            Passer au QCM de cette leçon <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `;
+
+      container.querySelectorAll("[data-speak-sec]").forEach(b => {
+        b.addEventListener("click", () => {
+          const sec = l.revision[Number(b.dataset.speakSec)];
+          const raw = (sec.points || []).map(p => p.replace(/<[^>]+>/g, "")).join(". ");
+          speak(sec.heading + ". " + raw);
+        });
+      });
+
+      container.querySelector("#goToQcmQuick").addEventListener("click", () => {
+        state.activeLessonTab = "qcm";
+        saveState();
+        renderLesson(document.getElementById("appMain"));
+        icons();
+      });
+    }
+
+    // --- Section 2 : QCM ---
+    function renderQcmTab(container, l) {
+      if (quizState.done) {
+        const pct = Math.round((quizState.ok / l.qcm.length) * 100);
+        if (pct >= 75 && typeof confetti === "function") confetti({ particleCount: 45, spread: 60, origin: { y: 0.65 } });
+        container.innerHTML = `
+          <div class="card p-6 text-center space-y-3">
+            <div class="text-4xl">${pct >= 80 ? "🏆" : pct >= 50 ? "👏" : "💪"}</div>
+            <h2 class="text-xl font-extrabold">Score QCM : ${quizState.ok} / ${l.qcm.length} (${pct}%)</h2>
+            <p class="text-xs" style="color: var(--muted);">Continue avec « Trouver l'intrus » pour ancrer tes connaissances.</p>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+              <button id="qcmRetry" class="btn-ghost px-4 py-2 text-xs">Refaire le QCM</button>
+              <button id="qcmToIntrus" class="btn-primary px-4 py-2 text-xs">Aller à l'intrus →</button>
+            </div>
+          </div>
+        `;
+        container.querySelector("#qcmRetry").addEventListener("click", () => {
+          quizState = { idx: 0, selected: null, ok: 0, done: false };
+          renderQcmTab(container, l);
+          icons();
+        });
+        container.querySelector("#qcmToIntrus").addEventListener("click", () => {
+          state.activeLessonTab = "intrus";
+          saveState();
+          renderLesson(document.getElementById("appMain"));
+          icons();
+        });
+        return;
+      }
+
+      const q = l.qcm[quizState.idx];
+      container.innerHTML = `
+        <div class="card p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span style="color: var(--primary);">Question ${quizState.idx + 1} / ${l.qcm.length}</span>
+            <span style="color: var(--muted);">Bonnes réponses : ${quizState.ok}</span>
+          </div>
+          <div class="progress-track h-1.5"><div class="progress-fill" style="width: ${(quizState.idx / l.qcm.length) * 100}%;"></div></div>
+          <h2 class="text-base sm:text-lg font-bold leading-snug">${escapeHtml(q.q)}</h2>
+          <div class="space-y-2">
+            ${q.opts.map((o, i) => {
+              let st = "background-color: var(--surface-soft); border-color: var(--border);";
+              let prefix = "";
+              if (quizState.selected !== null) {
+                if (i === q.ans) { st = "background-color: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 700;"; prefix = "✅ "; }
+                else if (i === quizState.selected) { st = "background-color: var(--danger-soft); border-color: var(--danger); color: var(--danger);"; prefix = "❌ "; }
+                else { st = "opacity: 0.55; background-color: var(--surface-soft); border-color: var(--border);"; }
+              }
+              return `<button data-qpick="${i}" ${quizState.selected !== null ? "disabled" : ""} class="w-full p-3.5 rounded-xl border-2 text-left text-sm transition" style="${st}">${prefix}${escapeHtml(o)}</button>`;
+            }).join("")}
+          </div>
+          ${quizState.selected !== null ? `
+            <div class="p-3.5 rounded-xl text-xs leading-relaxed animate-in" style="background-color: ${quizState.selected === q.ans ? 'var(--success-soft)' : 'var(--danger-soft)'};">
+              <strong>${quizState.selected === q.ans ? "Exact !" : "Pas tout à fait :"}</strong> ${escapeHtml(q.exp)}
+            </div>
+            <button id="qcmNext" class="btn-primary w-full py-2.5 text-sm">${quizState.idx + 1 >= l.qcm.length ? "Voir mon score" : "Question suivante →"}</button>
+          ` : ""}
+        </div>
+      `;
+
+      container.querySelectorAll("[data-qpick]").forEach(b => b.addEventListener("click", () => {
+        const p = Number(b.dataset.qpick);
+        quizState.selected = p;
+        if (p === q.ans) {
+          quizState.ok += 1;
+          addXp(10);
+        }
+        renderQcmTab(container, l);
+        icons();
+      }));
+
+      const nxt = container.querySelector("#qcmNext");
+      if (nxt) nxt.addEventListener("click", () => {
+        if (quizState.idx + 1 >= l.qcm.length) {
+          quizState.done = true;
+          const pct = Math.round((quizState.ok / l.qcm.length) * 100);
+          state.lessonScores[l.id] = { ...(state.lessonScores[l.id] || {}), qcm: Math.max(pct, (state.lessonScores[l.id] || {}).qcm || 0) };
+          saveState();
+        } else {
+          quizState.idx += 1;
+          quizState.selected = null;
+        }
+        renderQcmTab(container, l);
+        icons();
+      });
+    }
+
+    // --- Section 3 : Trouver l'intrus ---
+    function renderIntrusTab(container, l) {
+      const item = l.intrus[intrusState.idx % l.intrus.length];
+      container.innerHTML = `
+        <div class="card p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span style="color: var(--primary);">Trouve l'intrus (${(intrusState.idx % l.intrus.length) + 1} / ${l.intrus.length})</span>
+            <span style="color: var(--muted);">Appuie sur le mot différent</span>
+          </div>
+          <p class="text-sm font-medium">Lequel de ces termes <strong>n'a pas sa place</strong> avec les autres ?</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            ${item.items.map((w, i) => {
+              let st = "background-color: var(--surface-soft); border-color: var(--border);";
+              if (intrusState.picked !== null) {
+                if (i === item.odd) st = "background-color: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 700;";
+                else if (i === intrusState.picked) st = "background-color: var(--danger-soft); border-color: var(--danger); color: var(--danger);";
+                else st = "opacity: 0.6; background-color: var(--surface-soft); border-color: var(--border);";
+              }
+              return `<button data-ipick="${i}" ${intrusState.picked !== null ? "disabled" : ""} class="p-4 rounded-xl border-2 text-center text-sm font-semibold transition" style="${st}">${escapeHtml(w)}</button>`;
+            }).join("")}
+          </div>
+          ${intrusState.picked !== null ? `
+            <div class="p-3.5 rounded-xl text-xs leading-relaxed animate-in" style="background-color: ${intrusState.picked === item.odd ? 'var(--success-soft)' : 'var(--danger-soft)'};">
+              <strong>${intrusState.picked === item.odd ? "Bravo, bien repéré !" : `L'intrus était « ${escapeHtml(item.items[item.odd])} » :`}</strong> ${escapeHtml(item.exp)}
+            </div>
+            <button id="intrusNext" class="btn-primary w-full py-2.5 text-sm">
+              ${intrusState.idx + 1 < l.intrus.length ? "Intrus suivant →" : "Passer à « Déterminer » →"}
+            </button>
+          ` : ""}
+        </div>
+      `;
+
+      container.querySelectorAll("[data-ipick]").forEach(b => b.addEventListener("click", () => {
+        const p = Number(b.dataset.ipick);
+        intrusState.picked = p;
+        if (p === item.odd) addXp(10);
+        renderIntrusTab(container, l);
+        icons();
+      }));
+
+      const nxt = container.querySelector("#intrusNext");
+      if (nxt) nxt.addEventListener("click", () => {
+        if (intrusState.idx + 1 < l.intrus.length) {
+          intrusState.idx += 1;
+          intrusState.picked = null;
+          renderIntrusTab(container, l);
+          icons();
+        } else {
+          intrusState.idx = 0;
+          intrusState.picked = null;
+          state.activeLessonTab = "determiner";
+          saveState();
+          renderLesson(document.getElementById("appMain"));
+          icons();
+        }
+      });
+    }
+
+    // --- Section 4 : Déterminer ---
+    function renderDeterminerTab(container, l) {
+      const item = l.determiner[detState.idx % l.determiner.length];
+      container.innerHTML = `
+        <div class="card p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span style="color: var(--primary);">Déterminer (${(detState.idx % l.determiner.length) + 1} / ${l.determiner.length})</span>
+            <span style="color: var(--muted);">Trouve le bon terme</span>
+          </div>
+          <div class="p-4 rounded-xl text-sm font-medium leading-relaxed" style="background-color: var(--primary-soft);">
+            « ${escapeHtml(item.clue)} »
+          </div>
+          <div class="space-y-2">
+            ${item.opts.map((o, i) => {
+              let st = "background-color: var(--surface-soft); border-color: var(--border);";
+              if (detState.picked !== null) {
+                if (o === item.answer) st = "background-color: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 700;";
+                else if (i === detState.picked) st = "background-color: var(--danger-soft); border-color: var(--danger); color: var(--danger);";
+                else st = "opacity: 0.55; background-color: var(--surface-soft); border-color: var(--border);";
+              }
+              return `<button data-dpick="${i}" ${detState.picked !== null ? "disabled" : ""} class="w-full p-3.5 rounded-xl border-2 text-left text-sm font-medium transition" style="${st}">${escapeHtml(o)}</button>`;
+            }).join("")}
+          </div>
+          ${detState.picked !== null ? `
+            <div class="p-3.5 rounded-xl text-xs animate-in" style="background-color: ${item.opts[detState.picked] === item.answer ? 'var(--success-soft)' : 'var(--danger-soft)'};">
+              ${item.opts[detState.picked] === item.answer ? `<strong>✅ Parfait !</strong> C'est bien <strong>${escapeHtml(item.answer)}</strong>.` : `<strong>Réponse attendue :</strong> <strong>${escapeHtml(item.answer)}</strong>.`}
+            </div>
+            <button id="detNext" class="btn-primary w-full py-2.5 text-sm">
+              ${detState.idx + 1 < l.determiner.length ? "Définition suivante →" : "Voir les Flashcards →"}
+            </button>
+          ` : ""}
+        </div>
+      `;
+
+      container.querySelectorAll("[data-dpick]").forEach(b => b.addEventListener("click", () => {
+        const p = Number(b.dataset.dpick);
+        detState.picked = p;
+        if (item.opts[p] === item.answer) addXp(10);
+        renderDeterminerTab(container, l);
+        icons();
+      }));
+
+      const nxt = container.querySelector("#detNext");
+      if (nxt) nxt.addEventListener("click", () => {
+        if (detState.idx + 1 < l.determiner.length) {
+          detState.idx += 1;
+          detState.picked = null;
+          renderDeterminerTab(container, l);
+          icons();
+        } else {
+          detState.idx = 0;
+          detState.picked = null;
+          state.activeLessonTab = "flash";
+          saveState();
+          renderLesson(document.getElementById("appMain"));
+          icons();
+        }
+      });
+    }
+
+    // --- Section 5 : Flashcards ---
+    function renderFlashTab(container, l) {
+      const card = l.flashcards[flashState.idx % l.flashcards.length];
+      container.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span style="color: var(--primary);">Carte mémoire ${(flashState.idx % l.flashcards.length) + 1} / ${l.flashcards.length}</span>
+            <span style="color: var(--muted);">Appuie sur la carte pour la retourner</span>
+          </div>
+          <button id="flashFlipBtn" class="card flashcard-inner w-full p-6 flex flex-col items-center justify-center text-center gap-3" style="background-color: ${flashState.flipped ? 'var(--primary-soft)' : 'var(--surface)'}; border: 2px solid ${flashState.flipped ? 'var(--primary)' : 'var(--border)'};">
+            <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--primary);">${flashState.flipped ? "Réponse à retenir" : "Question / Notion"}</span>
+            <div class="text-base sm:text-lg font-bold leading-relaxed">${escapeHtml(flashState.flipped ? card.b : card.f)}</div>
+          </button>
+          <div class="flex justify-between gap-2">
+            <button id="flashPrev" class="btn-ghost flex-1 py-2.5 text-xs">◀ Précédente</button>
+            <button id="flashNext" class="btn-primary flex-1 py-2.5 text-xs">Suivante ▶</button>
+          </div>
+        </div>
+      `;
+
+      container.querySelector("#flashFlipBtn").addEventListener("click", () => {
+        flashState.flipped = !flashState.flipped;
+        renderFlashTab(container, l);
+      });
+      container.querySelector("#flashPrev").addEventListener("click", () => {
+        flashState.idx = (flashState.idx - 1 + l.flashcards.length) % l.flashcards.length;
+        flashState.flipped = false;
+        renderFlashTab(container, l);
+      });
+      container.querySelector("#flashNext").addEventListener("click", () => {
+        flashState.idx = (flashState.idx + 1) % l.flashcards.length;
+        flashState.flipped = false;
+        renderFlashTab(container, l);
+      });
+    }
+
+    // =========================================================================
+    // VIEW 3: DÉFI MIXTE (Toutes les 13 leçons mélangées)
+    // =========================================================================
+    function getQuizPool() {
+      const pool = [];
+      const source = adminCfg.lockQuizToUnlocked ? getUnlockedLessons() : LESSONS;
+      source.forEach(l => {
+        l.qcm.forEach(q => pool.push({ ...q, lessonId: l.id, lessonName: l.shortTitle }));
+      });
+      return pool;
+    }
+
+    function initGlobalQuiz() {
+      const pool = getQuizPool();
+      globalQuiz = {
+        items: pool.sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length)),
+        idx: 0,
+        selected: null,
+        ok: 0,
+        done: false
+      };
+    }
+
+    function renderGlobalQuiz(main) {
+      if (globalQuiz.items.length === 0) initGlobalQuiz();
+      if (globalQuiz.done) {
+        const pct = Math.round((globalQuiz.ok / globalQuiz.items.length) * 100);
+        if (pct >= 70 && typeof confetti === "function") confetti({ particleCount: 55, spread: 70, origin: { y: 0.65 } });
+        main.innerHTML = `
+          <div class="card p-6 text-center space-y-4">
+            <div class="text-5xl">${pct >= 80 ? "🏆" : pct >= 50 ? "👏" : "📚"}</div>
+            <h1 class="text-2xl font-extrabold">Défi mixte : ${globalQuiz.ok} / ${globalQuiz.items.length} (${pct}%)</h1>
+            <p class="text-sm" style="color: var(--muted);">Excellent entraînement sur l'ensemble du programme de SVT 4ᵉ.</p>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button id="gqRestart" class="btn-primary px-5 py-2.5 text-sm">Nouveau défi (10 questions)</button>
+              <button id="gqHome" class="btn-ghost px-5 py-2.5 text-sm">Retour aux leçons</button>
+            </div>
+          </div>
+        `;
+        main.querySelector("#gqRestart").addEventListener("click", () => { initGlobalQuiz(); renderGlobalQuiz(main); icons(); });
+        main.querySelector("#gqHome").addEventListener("click", () => goView("home"));
+        return;
+      }
+
+      const q = globalQuiz.items[globalQuiz.idx];
+      main.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h1 class="text-lg font-extrabold">⚡ Défi mixte SVT 4ᵉ</h1>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full badge-chip" style="background-color: var(--primary-soft); color: var(--primary);">Leçon ${q.lessonId}</span>
+          </div>
+          <div class="card p-4 sm:p-5 space-y-4">
+            <div class="flex justify-between text-xs font-semibold" style="color: var(--muted);">
+              <span>Question ${globalQuiz.idx + 1} / ${globalQuiz.items.length}</span>
+              <span>Score : ${globalQuiz.ok}</span>
+            </div>
+            <div class="progress-track h-2"><div class="progress-fill" style="width: ${(globalQuiz.idx / globalQuiz.items.length) * 100}%;"></div></div>
+            <h2 class="text-base sm:text-lg font-bold">${escapeHtml(q.q)}</h2>
+            <div class="space-y-2">
+              ${q.opts.map((o, i) => {
+                let st = "background-color: var(--surface-soft); border-color: var(--border);";
+                if (globalQuiz.selected !== null) {
+                  if (i === q.ans) st = "background-color: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 700;";
+                  else if (i === globalQuiz.selected) st = "background-color: var(--danger-soft); border-color: var(--danger); color: var(--danger);";
+                  else st = "opacity: 0.55; background-color: var(--surface-soft); border-color: var(--border);";
+                }
+                return `<button data-gqpick="${i}" ${globalQuiz.selected !== null ? "disabled" : ""} class="w-full p-3.5 rounded-xl border-2 text-left text-sm" style="${st}">${escapeHtml(o)}</button>`;
+              }).join("")}
+            </div>
+            ${globalQuiz.selected !== null ? `
+              <div class="p-3 rounded-xl text-xs animate-in" style="background-color: ${globalQuiz.selected === q.ans ? 'var(--success-soft)' : 'var(--danger-soft)'};">
+                <strong>${globalQuiz.selected === q.ans ? "Bien joué !" : "À retenir :"}</strong> ${escapeHtml(q.exp)}
+              </div>
+              <button id="gqNext" class="btn-primary w-full py-2.5 text-sm">${globalQuiz.idx + 1 >= globalQuiz.items.length ? "Voir le résultat" : "Question suivante →"}</button>
+            ` : ""}
+          </div>
+        </div>
+      `;
+
+      main.querySelectorAll("[data-gqpick]").forEach(b => b.addEventListener("click", () => {
+        const p = Number(b.dataset.gqpick);
+        globalQuiz.selected = p;
+        if (p === q.ans) { globalQuiz.ok += 1; addXp(15); }
+        renderGlobalQuiz(main);
+        icons();
+      }));
+
+      const nxt = main.querySelector("#gqNext");
+      if (nxt) nxt.addEventListener("click", () => {
+        if (globalQuiz.idx + 1 >= globalQuiz.items.length) globalQuiz.done = true;
+        else { globalQuiz.idx += 1; globalQuiz.selected = null; }
+        renderGlobalQuiz(main);
+        icons();
+      });
+    }
+
+    // =========================================================================
+    // VIEW 4: PROGRÈS
+    // =========================================================================
+    function renderProgress(main) {
+      const done = state.completedLessons.length;
+      const pct = Math.round((done / LESSONS.length) * 100);
+      main.innerHTML = `
+        <div class="flex items-center justify-between">
+          <h1 class="text-xl font-extrabold">Mes progrès</h1>
+          <button id="resetProgressBtn" class="btn-ghost px-3 py-1.5 text-xs" style="color: var(--danger); border-color: var(--danger);">Réinitialiser</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="card p-3.5 text-center">
+            <div class="text-xl font-extrabold" style="color: var(--primary);">${done}/13</div>
+            <div class="text-[11px]" style="color: var(--muted);">Leçons</div>
+          </div>
+          <div class="card p-3.5 text-center">
+            <div class="text-xl font-extrabold" style="color: var(--accent);">${state.xp}</div>
+            <div class="text-[11px]" style="color: var(--muted);">Points XP</div>
+          </div>
+          <div class="card p-3.5 text-center">
+            <div class="text-xl font-extrabold" style="color: var(--success);">${pct}%</div>
+            <div class="text-[11px]" style="color: var(--muted);">Avancée</div>
+          </div>
+        </div>
+
+        <div class="card p-4 space-y-2.5">
+          <h2 class="font-bold text-sm">Détail par leçon</h2>
+          <div class="space-y-2">
+            ${LESSONS.map(l => {
+              const isDone = state.completedLessons.includes(l.id);
+              const qScore = (state.lessonScores[l.id] || {}).qcm;
+              return `
+                <button data-prog-lesson="${l.id}" class="w-full p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 text-xs" style="background-color: var(--surface-soft); border-color: var(--border);">
+                  <span class="truncate font-semibold">L${l.id}. ${escapeHtml(l.shortTitle)}</span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${qScore !== undefined ? `<span class="px-2 py-0.5 rounded-full font-bold" style="background-color: var(--primary-soft); color: var(--primary);">QCM ${qScore}%</span>` : ""}
+                    <span class="px-2 py-0.5 rounded-full font-bold" style="background-color: ${isDone ? 'var(--success-soft)' : 'var(--surface)'}; color: ${isDone ? 'var(--success)' : 'var(--muted)'};">${isDone ? "✓ Fait" : "À faire"}</span>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      main.querySelectorAll("[data-prog-lesson]").forEach(b => b.addEventListener("click", () => goView("lesson", Number(b.dataset.progLesson))));
+      main.querySelector("#resetProgressBtn").addEventListener("click", () => {
+        openModal(
+          "Réinitialiser les progrès ?",
+          "Toutes les leçons cochées, tes points XP et tes meilleurs scores seront remis à zéro.",
+          [
+            { label: "Annuler" },
+            {
+              label: "Réinitialiser",
+              danger: true,
+              onClick: () => {
+                const t = state.theme;
+                state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), theme: t };
+                saveState();
+                render();
+                toast("Progrès réinitialisés.", "info");
+              }
+            }
+          ]
+        );
+      });
+    }
+
+    // =========================================================================
+    // VIEW 5: ESPACE ENSEIGNANT (ADMINISTRATEUR)
+    // =========================================================================
+    function buildShareUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("cours");
+      url.searchParams.delete("bloque");
+      url.searchParams.delete("msg");
+      if (adminCfg.lockedLessons.length === 0) {
+        url.searchParams.set("bloque", "aucun");
+      } else {
+        url.searchParams.set("bloque", adminCfg.lockedLessons.join(","));
+      }
+      if (adminCfg.lockMessage && adminCfg.lockMessage !== DEFAULT_LOCK_MESSAGE) {
+        url.searchParams.set("msg", adminCfg.lockMessage);
+      }
+      return url.toString();
+    }
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => toast(okMsg, "ok"),
+          () => fallbackCopy(text, okMsg)
+        );
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        toast(okMsg, "ok");
+      } catch (e) {
+        toast("Sélectionnez et copiez manuellement le texte.", "err");
+      }
+    }
+
+    function renderAdmin(main) {
+      if (!isAdminAuth) {
+        main.innerHTML = `
+          <div class="max-w-sm mx-auto space-y-4 pt-2 animate-in">
+            <div class="card p-5 space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--primary-soft); color: var(--primary);">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h1 class="font-extrabold text-base">Espace Enseignant</h1>
+                  <p class="text-xs" style="color: var(--muted);">Connexion pour bloquer ou débloquer les leçons.</p>
+                </div>
+              </div>
+
+              <form id="adminLoginForm" class="space-y-3">
+                <div class="space-y-1">
+                  <label for="adminPinInput" class="text-xs font-bold">Code PIN administrateur</label>
+                  <input id="adminPinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Entrez votre code..." class="w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2" style="background-color: var(--surface); border-color: var(--border); color: var(--text);" />
+                </div>
+                ${adminLoginError ? `<div class="text-xs font-bold px-3 py-2 rounded-lg" style="background-color: var(--danger-soft); color: var(--danger);">${escapeHtml(adminLoginError)}</div>` : ""}
+                <button type="submit" class="btn-primary w-full py-2.5 text-sm flex items-center justify-center gap-2">
+                  <i data-lucide="log-in" class="w-4 h-4"></i>Se connecter
+                </button>
+              </form>
+
+              <div class="rounded-xl p-3 text-[11px] leading-relaxed" style="background-color: var(--surface-2); color: var(--muted);">
+                Code par défaut : <strong style="color: var(--text);">2026</strong> (modifiable une fois connecté).<br />
+                Une fois connecté, vous pourrez choisir les leçons accessibles et générer un lien ou un fichier de config pour vos élèves.
+              </div>
+            </div>
+
+            <button id="adminCancelBack" class="btn-ghost w-full py-2.5 text-xs flex items-center justify-center gap-1.5">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>Retour aux leçons
+            </button>
+          </div>
+        `;
+
+        main.querySelector("#adminCancelBack").addEventListener("click", () => goView("home"));
+        main.querySelector("#adminLoginForm").addEventListener("submit", e => {
+          e.preventDefault();
+          const val = (main.querySelector("#adminPinInput").value || "").trim();
+          if (!val) {
+            adminLoginError = "Veuillez entrer le code PIN.";
+            renderAdmin(main);
+            icons();
+            return;
+          }
+          if (simpleHash(val) === adminCfg.pinHash) {
+            isAdminAuth = true;
+            adminLoginError = "";
+            toast("Connecté en mode enseignant.", "ok");
+            goView("admin");
+          } else {
+            adminLoginError = "Code PIN incorrect.";
+            renderAdmin(main);
+            icons();
+          }
+        });
+        const pinInput = main.querySelector("#adminPinInput");
+        if (pinInput) pinInput.focus();
+        return;
+      }
+
+      const unlockedCount = getUnlockedLessons().length;
+      const lockedCount = adminCfg.lockedLessons.length;
+      const part1 = LESSONS.filter(l => l.part === "Sciences de la Vie");
+      const part2 = LESSONS.filter(l => l.part === "Sciences de la Terre");
+      const shareUrl = buildShareUrl();
+      const snippetCode = `const DEFAULT_LOCKED_LESSONS = [${adminCfg.lockedLessons.join(", ")}];`;
+
+      const rowHtml = (l) => {
+        const locked = isLessonLocked(l.id);
+        return `
+          <div class="card p-3 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 text-[11px] font-bold">
+                <span style="color: ${locked ? 'var(--danger)' : 'var(--success)'};">Leçon ${l.id}</span>
+                <span>•</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px]" style="background-color: ${locked ? 'var(--danger-soft)' : 'var(--success-soft)'}; color: ${locked ? 'var(--danger)' : 'var(--success)'};">
+                  ${locked ? "Bloquée" : "Ouverte"}
+                </span>
+              </div>
+              <div class="font-bold text-xs sm:text-sm truncate">${escapeHtml(l.shortTitle)}</div>
+            </div>
+            <button data-toggle-lock="${l.id}" aria-label="${locked ? 'Débloquer' : 'Bloquer'} la leçon ${l.id}" class="flex items-center gap-2 shrink-0">
+              <div class="switch-track ${locked ? 'locked' : 'on'}"><div class="switch-knob"></div></div>
+            </button>
+          </div>
+        `;
+      };
+
+      main.innerHTML = `
+        <div class="space-y-4 animate-in">
+          <!-- Header card -->
+          <div class="card p-4 space-y-3" style="background: linear-gradient(135deg, var(--accent-soft) 0%, var(--surface) 75%);">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wide" style="color: var(--primary);">Espace Enseignant · Connecté</span>
+                <h1 class="text-lg sm:text-xl font-extrabold mt-0.5">Gestion des leçons</h1>
+                <p class="text-xs mt-0.5" style="color: var(--muted);">${unlockedCount} ouverte${unlockedCount > 1 ? "s" : ""} · ${lockedCount} bloquée${lockedCount > 1 ? "s" : ""} sur ${LESSONS.length}</p>
+              </div>
+              <button id="adminLogoutBtn" class="btn-ghost px-3 py-1.5 text-xs flex items-center gap-1 shrink-0">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>Déconnexion
+              </button>
+            </div>
+
+            <!-- Bulk actions -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+              <button id="btnUnlockAll" class="btn-ghost px-2.5 py-2 text-[11px] font-bold flex items-center justify-center gap-1">
+                <i data-lucide="unlock" class="w-3.5 h-3.5" style="color: var(--success);"></i>Tout ouvrir
+              </button>
+              <button id="btnLockAll" class="btn-ghost px-2.5 py-2 text-[11px] font-bold flex items-center justify-center gap-1">
+                <i data-lucide="lock" class="w-3.5 h-3.5" style="color: var(--danger);"></i>Tout bloquer
+              </button>
+              <button id="btnUnlockP1" class="btn-ghost px-2.5 py-2 text-[11px] font-bold">Ouvrir P1 (1–10)</button>
+              <button id="btnLockP2" class="btn-ghost px-2.5 py-2 text-[11px] font-bold">Bloquer P2 (11–13)</button>
+            </div>
+
+            <!-- Progressive unlock up to lesson N -->
+            <div class="flex items-center gap-2 pt-1 border-t" style="border-color: var(--border);">
+              <label for="unlockUpToSel" class="text-xs font-bold shrink-0">En classe, on est à :</label>
+              <select id="unlockUpToSel" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border text-xs font-semibold" style="background-color: var(--surface); border-color: var(--border); color: var(--text);">
+                ${LESSONS.map(l => `<option value="${l.id}">Leçon ${l.id} (${escapeHtml(l.shortTitle)})</option>`).join("")}
+              </select>
+              <button id="btnApplyUpTo" class="btn-primary px-3 py-1.5 text-xs shrink-0">Appliquer</button>
+            </div>
+          </div>
+
+          <!-- Toggle Quiz filter + custom message -->
+          <div class="card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-xs sm:text-sm">Filtrer le « Défi mixte »</div>
+                <div class="text-[11px]" style="color: var(--muted);">Ne proposer que des questions sur les leçons débloquées.</div>
+              </div>
+              <button id="toggleQuizLock" class="shrink-0" aria-label="Filtrer le défi mixte">
+                <div class="switch-track ${adminCfg.lockQuizToUnlocked ? 'on' : ''}"><div class="switch-knob"></div></div>
+              </button>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t" style="border-color: var(--border);">
+              <label for="lockMsgInput" class="text-xs font-bold">Message affiché sur une leçon bloquée</label>
+              <textarea id="lockMsgInput" rows="2" class="w-full px-3 py-2 rounded-xl border text-xs focus:outline-none focus:ring-2" style="background-color: var(--surface); border-color: var(--border); color: var(--text);">${escapeHtml(adminCfg.lockMessage)}</textarea>
+              <div class="flex justify-end">
+                <button id="saveLockMsgBtn" class="btn-ghost px-3 py-1.5 text-xs font-bold">Enregistrer le message</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lesson switches -->
+          <section class="space-y-2">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider px-1" style="color: var(--primary);">1ʳᵉ Partie : Sciences de la Vie (1 à 10)</h2>
+            <div class="space-y-1.5">${part1.map(rowHtml).join("")}</div>
+          </section>
+
+          <section class="space-y-2">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider px-1" style="color: var(--earth);">2ᵉ Partie : Sciences de la Terre (11 à 13)</h2>
+            <div class="space-y-1.5">${part2.map(rowHtml).join("")}</div>
+          </section>
+
+          <!-- Share / Sync with students online -->
+          <div class="card p-4 space-y-3">
+            <div class="flex items-center gap-2">
+              <i data-lucide="share-2" class="w-4 h-4" style="color: var(--primary);"></i>
+              <h2 class="font-extrabold text-sm">Appliquer sur les téléphones des élèves</h2>
+            </div>
+            <p class="text-[11px] leading-relaxed" style="color: var(--muted);">
+              Comme ce site est un fichier HTML sans serveur intégré, vos réglages restent d'abord enregistrés sur <strong>ce téléphone</strong>. Pour que tous vos élèves voient exactement les mêmes leçons bloquées en ligne, choisissez l'une des 3 options ci-dessous :
+            </p>
+
+            <!-- Option 1: Share link -->
+            <div class="rounded-xl p-3 space-y-2" style="background-color: var(--surface-2);">
+              <div class="text-xs font-bold">1. Lien de classe (idéal sur WhatsApp)</div>
+              <div class="text-[11px]" style="color: var(--muted);">Partagez ce lien dans le groupe de la classe : en l'ouvrant, les élèves récupèrent automatiquement la liste des leçons bloquées.</div>
+              <div class="flex gap-2">
+                <input type="text" readonly value="${escapeHtml(shareUrl)}" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border text-[11px]" style="background-color: var(--surface); border-color: var(--border); color: var(--text);" />
+                <button id="copyShareUrlBtn" class="btn-primary px-3 py-1.5 text-xs shrink-0">Copier</button>
+              </div>
+            </div>
+
+            <!-- Option 2: Static HTML code -->
+            <div class="rounded-xl p-3 space-y-2" style="background-color: var(--surface-2);">
+              <div class="text-xs font-bold">2. Code permanent pour le fichier en ligne</div>
+              <div class="text-[11px]" style="color: var(--muted);">Remplacez la ligne <code>DEFAULT_LOCKED_LESSONS</code> dans le fichier HTML avant de le republier pour fixer ce blocage par défaut.</div>
+              <div class="flex gap-2">
+                <input type="text" readonly value="${escapeHtml(snippetCode)}" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border font-mono text-[11px]" style="background-color: var(--surface); border-color: var(--border); color: var(--text);" />
+                <button id="copySnippetBtn" class="btn-ghost px-3 py-1.5 text-xs font-bold shrink-0">Copier</button>
+              </div>
+            </div>
+
+            <!-- Option 3: Remote JSON sync -->
+            <div class="rounded-xl p-3 space-y-2" style="background-color: var(--surface-2);">
+              <div class="text-xs font-bold">3. Synchronisation auto via URL JSON (optionnel)</div>
+              <div class="text-[11px]" style="color: var(--muted);">Hébergez <code>config.json</code> en ligne (ex. GitHub Gist, npoint.io, Firebase) et collez son URL directe : les élèves seront synchronisés automatiquement à chaque ouverture.</div>
+              <div class="flex gap-2">
+                <input id="remoteUrlInput" type="url" placeholder="https://.../config.json" value="${escapeHtml(adminCfg.remoteConfigUrl || "")}" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border text-[11px]" style="background-color: var(--surface); border-color: var(--border); color: var(--text);" />
+                <button id="saveRemoteUrlBtn" class="btn-ghost px-2.5 py-1.5 text-xs font-bold shrink-0">Tester</button>
+              </div>
+              <button id="downloadJsonBtn" class="btn-ghost w-full py-1.5 text-xs font-bold flex items-center justify-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>Télécharger config.json
+              </button>
+            </div>
+          </div>
+
+          <!-- Change PIN -->
+          <div class="card p-4 space-y-2.5">
+            <h2 class="font-extrabold text-sm">Modifier le code PIN</h2>
+            <div class="flex gap-2">
+              <input id="newPinInput" type="password" inputmode="numeric" placeholder="Nouveau code (min. 4 chiffres)" class="flex-1 min-w-0 px-3 py-2 rounded-xl border text-xs" style="background-color: var(--surface); border-color: var(--border); color: var(--text);" />
+              <button id="saveNewPinBtn" class="btn-primary px-3.5 py-2 text-xs shrink-0">Enregistrer</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      main.querySelector("#adminLogoutBtn").addEventListener("click", () => {
+        isAdminAuth = false;
+        toast("Déconnecté du mode enseignant.", "info");
+        goView("home");
+      });
+
+      main.querySelectorAll("[data-toggle-lock]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.toggleLock);
+          if (isLessonLocked(id)) {
+            adminCfg.lockedLessons = adminCfg.lockedLessons.filter(x => x !== id);
+            toast(`Leçon ${id} débloquée.`, "ok");
+          } else {
+            adminCfg.lockedLessons = sanitizeLessonIds([...adminCfg.lockedLessons, id]);
+            toast(`Leçon ${id} bloquée.`, "info");
+          }
+          saveAdminCfg();
+          if (adminCfg.lockQuizToUnlocked) initGlobalQuiz();
+          renderAdmin(main);
+          icons();
+        });
+      });
+
+      main.querySelector("#btnUnlockAll").addEventListener("click", () => {
+        adminCfg.lockedLessons = [];
+        saveAdminCfg();
+        if (adminCfg.lockQuizToUnlocked) initGlobalQuiz();
+        toast("Toutes les leçons sont débloquées.", "ok");
+        renderAdmin(main);
+        icons();
+      });
+
+      main.querySelector("#btnLockAll").addEventListener("click", () => {
+        adminCfg.lockedLessons = LESSONS.map(l => l.id);
+        saveAdminCfg();
+        if (adminCfg.lockQuizToUnlocked) initGlobalQuiz();
+        toast("Toutes les leçons sont bloquées.", "info");
+        renderAdmin(main);
+        icons();
+      });
+
+      main.querySelector("#btnUnlockP1").addEventListener("click", () => {
+        adminCfg.lockedLessons = adminCfg.lockedLessons.filter(id => id > 10);
+        saveAdminCfg();
+        if (adminCfg.lockQuizToUnlocked) initGlobalQuiz();
+        toast("Partie 1 (leçons 1 à 10) débloquée.", "ok");
+        renderAdmin(main);
+        icons();
+      });
+
+      main.querySelector("#btnLockP2").addEventListener("click", () => {
+        adminCfg.lockedLessons = sanitizeLessonIds([...adminCfg.lockedLessons, 11, 12, 13]);
+        saveAdminCfg();
+        if (adminCfg.lockQuizToUnlocked) initGlobalQuiz();
+        toast("Partie 2 (leçons 11 à 13) bloquée.", "info");
+        renderAdmin(main);
+        icons();
+      });
+
+      main.querySelector("#btnApplyUpTo").addEventListener("click", () => {
+        const upTo = Number(main.querySelector("#unlockUpToSel").value);
+        adminCfg.lockedLessons = LESSONS.map(l => l.id).filter(id => id > upTo);
+        saveAdminCfg();
+        if (adminCfg.lockQuizToUnlocked) initGlobalQuiz();
+        toast(`Leçons 1 à ${upTo} ouvertes (${upTo < LESSONS.length ? (upTo + 1) + " à 13 bloquées" : "tout est ouvert"}).`, "ok");
+        renderAdmin(main);
+        icons();
+      });
+
+      main.querySelector("#toggleQuizLock").addEventListener("click", () => {
+        adminCfg.lockQuizToUnlocked = !adminCfg.lockQuizToUnlocked;
+        saveAdminCfg();
+        initGlobalQuiz();
+        renderAdmin(main);
+        icons();
+      });
+
+      main.querySelector("#saveLockMsgBtn").addEventListener("click", () => {
+        const msg = (main.querySelector("#lockMsgInput").value || "").trim();
+        adminCfg.lockMessage = msg || DEFAULT_LOCK_MESSAGE;
+        saveAdminCfg();
+        toast("Message enregistré.", "ok");
+        renderAdmin(main);
+        icons();
+      });
+
+      main.querySelector("#copyShareUrlBtn").addEventListener("click", () => copyText(buildShareUrl(), "Lien de classe copié !"));
+      main.querySelector("#copySnippetBtn").addEventListener("click", () => copyText(snippetCode, "Code DEFAULT_LOCKED_LESSONS copié !"));
+
+      main.querySelector("#saveRemoteUrlBtn").addEventListener("click", async () => {
+        const url = (main.querySelector("#remoteUrlInput").value || "").trim();
+        adminCfg.remoteConfigUrl = url;
+        saveAdminCfg();
+        if (!url) {
+          toast("URL de synchronisation supprimée.", "info");
+          return;
+        }
+        await syncRemoteConfig(false);
+        renderAdmin(main);
+        icons();
+      });
+
+      main.querySelector("#downloadJsonBtn").addEventListener("click", () => {
+        const payload = JSON.stringify({
+          locked: adminCfg.lockedLessons,
+          message: adminCfg.lockMessage,
+          lockQuizToUnlocked: adminCfg.lockQuizToUnlocked,
+          updatedAt: new Date().toISOString()
+        }, null, 2);
+        const blob = new Blob([payload], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "config.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toast("Fichier config.json téléchargé.", "ok");
+      });
+
+      main.querySelector("#saveNewPinBtn").addEventListener("click", () => {
+        const np = (main.querySelector("#newPinInput").value || "").trim();
+        if (np.length < 4) {
+          toast("Le code doit contenir au moins 4 caractères.", "err");
+          return;
+        }
+        adminCfg.pinHash = simpleHash(np);
+        saveAdminCfg();
+        main.querySelector("#newPinInput").value = "";
+        toast("Nouveau code PIN enregistré.", "ok");
+      });
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      parseUrlLocks();
+      document.getElementById("homeLogoBtn").addEventListener("click", () => goView("home"));
+      document.getElementById("adminToggleBtn").addEventListener("click", () => {
+        adminLoginError = "";
+        goView("admin");
+      });
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        saveState();
+        render();
+      });
+      document.querySelectorAll("[data-nav]").forEach(b => {
+        b.addEventListener("click", () => goView(b.dataset.nav));
+      });
+      document.getElementById("modalBg").addEventListener("click", e => {
+        if (e.target === e.currentTarget) {
+          e.currentTarget.classList.add("hidden");
+          e.currentTarget.classList.remove("flex");
+        }
+      });
+      const initialView = state.activeView === "admin" ? "home" : (state.activeView || "home");
+      goView(initialView);
+      if (adminCfg.remoteConfigUrl) syncRemoteConfig(true);
+    });
+  </script>
+</body>
+</html>
